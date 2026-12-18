@@ -65,6 +65,6 @@ export function renderQuote(selectedService = ""): string {
       <span id="quote-privacyConsent-error" class="quote-field-error" hidden></span>
     </div>
     <div id="quoteError" role="alert" class="quote-error" aria-live="polite"></div>
-    <button type="submit" class="pub-btn primary">Submit inquiry</button>
+    <div class="quote-submit"><button type="submit" class="pub-btn primary">Submit inquiry</button><p id="quoteProgress" role="status"></p></div>
   </form><aside class="quote-aside"><div><h2>Message us</h2><p>Have photos or questions about your project? Send them on Facebook.</p><a class="pub-btn primary" href="${business.facebookUrl}" target="_blank" rel="noopener noreferrer">Message on Facebook</a></div></aside></div>`;
 }

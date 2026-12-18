@@ -8,7 +8,8 @@ import {
 export function bindInquiryForm(form: HTMLFormElement, onSuccess: (reference: string) => void): void {
   const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const errorBox = form.querySelector<HTMLElement>("#quoteError");
-  if (!submitButton || !errorBox) return;
+  const progress = form.querySelector<HTMLElement>("#quoteProgress");
+  if (!submitButton || !errorBox || !progress) return;
 
   let submitting = false;
   let attempted = false;
@@ -26,7 +27,8 @@ export function bindInquiryForm(form: HTMLFormElement, onSuccess: (reference: st
       if (!feedback) continue;
       const invalid = typeof message === "string";
       feedback.hidden = !invalid;
-      feedback.textContent = invalid ? message : "";
+      const nextMessage = invalid ? message : "";
+      if (feedback.textContent !== nextMessage) feedback.textContent = nextMessage;
       if (invalid) {
         field.setAttribute("aria-invalid", "true");
         firstInvalid ??= field;
@@ -79,7 +81,7 @@ export function bindInquiryForm(form: HTMLFormElement, onSuccess: (reference: st
     submitting = true;
     submitButton.disabled = true;
     submitButton.setAttribute("aria-busy", "true");
-    submitButton.textContent = "Saving inquiry…";
+    progress.textContent = "Sending your inquiry…";
 
     try {
       const response = await fetch("/api/inquiries", {
@@ -106,7 +108,7 @@ export function bindInquiryForm(form: HTMLFormElement, onSuccess: (reference: st
       submitting = false;
       submitButton.disabled = false;
       submitButton.removeAttribute("aria-busy");
-      submitButton.textContent = "Submit inquiry";
+      progress.textContent = "";
     }
   });
 }

@@ -1,13 +1,15 @@
 import "./styles/main.css";
+import "./styles/motion.css";
 import { renderHeader } from "./components/header.js";
 import { renderFooter } from "./components/footer.js";
 import { bindInquiryForm } from "./features/inquiry.js";
+import { observePageMotion } from "./features/motion.js";
 import { renderAbout } from "./pages/about.js";
 import { renderCatalog, renderCatalogDetail } from "./pages/catalog.js";
 import { renderContact } from "./pages/contact.js";
 import { renderFaq } from "./pages/faq.js";
 import { renderHome } from "./pages/home.js";
-import { renderProjects } from "./pages/projects.js";
+import { applyProjectFilter, renderProjects } from "./pages/projects.js";
 import { renderQuote } from "./pages/quote.js";
 import { renderServiceDetail, renderServices } from "./pages/services.js";
 import { renderSuccess } from "./pages/success.js";
@@ -20,6 +22,22 @@ const root: HTMLElement = rootElement;
 let currentRoute: PublicRoute | undefined;
 let galleryFilter = "All";
 let inquiryReference: string | undefined;
+const mobileNav = matchMedia("(max-width: 900px)");
+
+function setMenuExpanded(expanded: boolean): void {
+  const button = root.querySelector("#publicMenu");
+  const navigation = root.querySelector<HTMLElement>("#publicNavLinks");
+  if (!button || !navigation) return;
+  button.setAttribute("aria-expanded", String(expanded));
+  navigation.classList.toggle("expanded", expanded);
+  navigation.inert = mobileNav.matches && !expanded;
+}
+
+mobileNav.addEventListener("change", () => {
+  const moveFocus = mobileNav.matches && root.querySelector("#publicNavLinks")?.contains(document.activeElement);
+  setMenuExpanded(false);
+  if (moveFocus) root.querySelector<HTMLButtonElement>("#publicMenu")?.focus();
+});
 
 function pageContent(route: PublicRoute): string {
   switch (route.page) {
@@ -49,8 +67,19 @@ function pageContent(route: PublicRoute): string {
 }
 
 function renderRoute(route: PublicRoute): void {
+  const focusPage = currentRoute !== undefined;
   currentRoute = route;
   root.innerHTML = `${renderHeader(route.page)}<main id="publicContent">${pageContent(route)}</main>${renderFooter()}`;
+  setMenuExpanded(false);
+  const main = root.querySelector<HTMLElement>("main");
+  if (main) {
+    observePageMotion(main);
+    const heading = main.querySelector("h1");
+    if (focusPage && heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
   const inquiryForm = root.querySelector<HTMLFormElement>("#quoteForm");
   if (inquiryForm) prepareInquiryForm(inquiryForm);
 }
@@ -79,18 +108,17 @@ document.addEventListener("click", (event) => {
   if (!(event.target instanceof Element)) return;
   const menuButton = event.target.closest<HTMLButtonElement>("#publicMenu");
   if (menuButton) {
-    const navigation = root.querySelector<HTMLElement>("#publicNavLinks");
-    if (!navigation) return;
-    const expanded = navigation.classList.toggle("expanded");
-    menuButton.setAttribute("aria-expanded", String(expanded));
+    setMenuExpanded(menuButton.getAttribute("aria-expanded") !== "true");
     return;
   }
 
   const galleryButton = event.target.closest<HTMLButtonElement>("[data-gallery]");
   if (galleryButton && currentRoute?.page === "projects") {
-    galleryFilter = galleryButton.dataset.gallery ?? "All";
-    renderRoute(currentRoute);
-    root.querySelector<HTMLButtonElement>('[data-gallery][aria-pressed="true"]')?.focus();
+    const nextFilter = galleryButton.dataset.gallery ?? "All";
+    if (nextFilter === galleryFilter) return;
+    galleryFilter = nextFilter;
+    const main = root.querySelector<HTMLElement>("main");
+    if (main) applyProjectFilter(main, galleryFilter);
     return;
   }
 
@@ -104,8 +132,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   const menu = root.querySelector<HTMLButtonElement>('#publicMenu[aria-expanded="true"]');
   if (!menu) return;
-  root.querySelector("#publicNavLinks")?.classList.remove("expanded");
-  menu.setAttribute("aria-expanded", "false");
+  setMenuExpanded(false);
   menu.focus();
 });
 
