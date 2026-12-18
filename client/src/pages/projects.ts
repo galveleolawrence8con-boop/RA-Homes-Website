@@ -12,8 +12,8 @@ export function renderProjects(filter: string): string {
     </article>`,
   ).join("");
 
-  return `${renderPageHeading("Projects")}<section class="pub-wrap pub-section">
-    <div class="filter-pills" role="group" aria-label="Filter project types">${filters}</div>
+  return `${renderPageHeading("Projects", "Upholstery and restoration for homes, hospitality and commercial spaces.")}<section class="pub-wrap pub-section">
+    <div class="filter-pills project-filters" role="group" aria-label="Filter project types">${filters}</div>
     <div class="project-types">${cards}</div>
     <p class="sr-only" id="projectFilterStatus" role="status"></p>
     <div class="pub-cta"><button class="pub-btn primary" data-page="quote">Discuss your project</button></div>

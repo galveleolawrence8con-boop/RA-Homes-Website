@@ -1,4 +1,5 @@
 import { business } from "../data/business.js";
+import { icon } from "./icons.js";
 
 const footerLinks = [
   ["about", "About us"],
@@ -7,11 +8,13 @@ const footerLinks = [
   ["projects", "Projects"],
 ] as const;
 
-export function renderFooter(): string {
-  return `<footer class="public-footer"><div class="pub-wrap foot-grid">
-    <div class="footer-brand"><img src="${business.logoUrl}" alt=""><div><h3>${business.shortName}</h3><p>Accent and Upholstery Inc.</p></div></div>
-    <div><h4>Explore</h4>${footerLinks.map(([page, label]) => `<button data-page="${page}">${label}</button>`).join("")}</div>
-    <div><h4>Visit our workshop</h4><p>${business.address}</p><button class="footer-link" data-page="contact">Contact &amp; inquiry</button></div>
-    <div><h4>Have a project in mind?</h4><button class="pub-btn footer-quote" data-page="quote">Request a quotation</button></div>
+export function renderFooter(showQuote = true): string {
+  return `<footer class="public-footer"><div class="pub-wrap">
+    ${showQuote ? `<div class="footer-lead"><h2>Have a project in mind?</h2><a class="pub-btn primary" href="#quote" data-page="quote">Request a quote ${icon("arrow")}</a></div>` : ""}
+    <div class="foot-grid">
+      <div class="footer-brand"><img src="${business.logoUrl}" alt="" width="56" height="56"><div><strong>${business.shortName}</strong><p>Accent and Upholstery Inc.</p></div></div>
+      <nav class="footer-nav" aria-label="Footer navigation"><h3>Explore</h3>${footerLinks.map(([page, label]) => `<a href="#${page}" data-page="${page}">${label}</a>`).join("")}<a href="#faq" data-page="faq">FAQs</a></nav>
+      <div><h3>Visit our workshop</h3><p>${business.address}</p><a class="footer-contact" href="#contact" data-page="contact">Contact us ${icon("arrow")}</a></div>
+    </div>
   </div></footer>`;
 }

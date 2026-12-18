@@ -39,18 +39,8 @@ export function renderQuote(selectedService = ""): string {
     .map((method) => `<option value="${method}">${contactLabels[method]}</option>`)
     .join("");
 
-  return `${renderPageHeading("Request a quotation", "Tell us about your upholstery, restoration or custom furniture project.")}<div class="pub-wrap pub-section quote-layout"><div id="quoteAvailability" role="status">Checking form availability?</div><form id="quoteForm" class="quote-form" hidden novalidate>
-    <div class="pub-form-head"><h2>Contact details</h2></div>
-    <div class="pub-form-grid">
-      ${field("customer", "Full name", '<input placeholder="Your name" autocomplete="name">', { required: true })}
-      ${field("company", "Company / organization", '<input autocomplete="organization">')}
-      ${field("contactMethod", "Preferred contact method", '<select><option value="">Select a contact method</option>' + contactOptions + '</select>', { required: true, full: true })}
-      ${field("email", "Email", '<input type="email" placeholder="you@example.com" autocomplete="email">')}
-      ${field("phone", "Mobile number", '<input type="tel" placeholder="0917 123 4567" autocomplete="tel">')}
-      ${field("facebookContact", "Facebook profile URL / Messenger name", '<input autocomplete="off">', { full: true, hint: "If you prefer Messenger and enter a display name, also provide a valid email or mobile number." })}
-      ${field("segment", "Customer type", '<select><option value="">Select customer type</option>' + customerOptions + '</select>', { required: true, full: true })}
-    </div>
-    <div class="pub-form-head second"><h2>Project requirements</h2></div>
+  return `${renderPageHeading("Request a quotation", "Tell us about your upholstery, restoration or custom furniture project.")}<div class="pub-wrap pub-section quote-layout"><div class="quote-main"><div id="quoteAvailability" role="status">Checking form availability&hellip;</div><form id="quoteForm" class="quote-form" hidden novalidate>
+    <fieldset class="quote-group"><legend>Project details</legend>
     <div class="pub-form-grid">
       ${field("service", "Service or product", '<select><option value="">Select a service</option>' + serviceOptions + '</select>', { required: true, full: true })}
       ${field("furniture", "Furniture / space", '<input placeholder="e.g. 3-seater sofa">', { required: true })}
@@ -59,6 +49,18 @@ export function renderQuote(selectedService = ""): string {
       ${field("location", "Location", '<input placeholder="City / province">')}
       ${field("description", "Project description", '<textarea rows="5" placeholder="Tell us about the condition, quantity, design or other requirements."></textarea>', { required: true, full: true })}
     </div>
+    </fieldset>
+    <fieldset class="quote-group"><legend>Contact details</legend>
+    <div class="pub-form-grid">
+      ${field("customer", "Full name", '<input placeholder="Your name" autocomplete="name">', { required: true })}
+      ${field("company", "Company / organization", '<input autocomplete="organization">')}
+      ${field("contactMethod", "Preferred contact method", '<select><option value="">Select a contact method</option>' + contactOptions + '</select>', { required: true, full: true })}
+      ${field("email", "Email", '<input type="email" placeholder="you@example.com" autocomplete="email">')}
+      ${field("phone", "Mobile number", '<input type="tel" placeholder="0917 123 4567" autocomplete="tel">')}
+      ${field("facebookContact", "Facebook profile URL / Messenger name", '<input autocomplete="off">', { full: true, hint: "If you prefer Messenger and enter a display name, include an email or mobile number as well." })}
+      ${field("segment", "Customer type", '<select><option value="">Select customer type</option>' + customerOptions + '</select>', { required: true, full: true })}
+    </div>
+    </fieldset>
     <div class="quote-trap" hidden><label for="quote-website">Leave this field empty</label><input id="quote-website" name="website" autocomplete="off" tabindex="-1"></div>
     <div class="quote-consent">
       <label class="disclosure-check"><input id="quote-privacyConsent" type="checkbox" required name="privacyConsent" aria-describedby="quote-privacyConsent-error"><span>I agree that RA Home may use the information I provide to respond to this inquiry.<span class="required-mark" aria-hidden="true"> *</span></span></label>
@@ -66,5 +68,5 @@ export function renderQuote(selectedService = ""): string {
     </div>
     <div id="quoteError" role="alert" class="quote-error" aria-live="polite"></div>
     <div class="quote-submit"><button type="submit" class="pub-btn primary">Submit inquiry</button><p id="quoteProgress" role="status"></p></div>
-  </form><aside class="quote-aside"><div><h2>Message us</h2><p>Have photos or questions about your project? Send them on Facebook.</p><a class="pub-btn primary" href="${business.facebookUrl}" target="_blank" rel="noopener noreferrer">Message on Facebook</a></div></aside></div>`;
+  </form></div><aside class="quote-aside"><div><h2>Get in touch</h2><p>Have photos or questions about your project? Send them on Facebook.</p><a class="pub-btn light-outline" href="${business.facebookUrl}" target="_blank" rel="noopener noreferrer">Message on Facebook</a></div></aside></div>`;
 }

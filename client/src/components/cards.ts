@@ -1,6 +1,7 @@
 import { catalogCategories, type CatalogCategory } from "../data/catalog.js";
 import { services, type ServiceDefinition } from "../data/services.js";
 import { escapeHtml } from "./html.js";
+import { icon } from "./icons.js";
 
 const imageSources = {
   hero: "/images/home/hero.webp",
@@ -15,8 +16,17 @@ export function renderImage(image: ServiceDefinition["image"] | CatalogCategory[
 
 function renderCard(item: ServiceDefinition | CatalogCategory, index: number, type: "services" | "catalog"): string {
   const caption = item.image === "hero" ? "Illustrative interior" : "Illustrative fabric texture";
-  const action = type === "services" ? "Explore service" : "View category";
-  return `<article class="pub-card"><figure>${renderImage(item.image, caption)}<figcaption>${caption}</figcaption></figure><div class="pub-card-body"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p><button class="pub-btn outline" data-page="${type}/${index}">${action}</button></div></article>`;
+  const id = `${type}-card-${index}`;
+  const kind = type === "services" ? "service" : "catalog";
+  return `<article class="pub-card ${kind}-card">
+    <a href="#${type}/${index}" data-page="${type}/${index}" aria-labelledby="${id}" class="card-link">
+      <figure>${renderImage(item.image, "")}<figcaption>${caption}</figcaption></figure>
+      <div class="card-content"><div>
+        <h3 id="${id}">${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.description)}</p>
+      </div><span class="card-arrow">${icon("arrow")}</span></div>
+    </a>
+  </article>`;
 }
 
 export function renderServiceCards(): string {

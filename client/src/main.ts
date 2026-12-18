@@ -1,5 +1,6 @@
 import "./styles/main.css";
 import "./styles/motion.css";
+import "./styles/editorial.css";
 import { renderHeader } from "./components/header.js";
 import { renderFooter } from "./components/footer.js";
 import { bindInquiryForm } from "./features/inquiry.js";
@@ -29,6 +30,7 @@ function setMenuExpanded(expanded: boolean): void {
   const navigation = root.querySelector<HTMLElement>("#publicNavLinks");
   if (!button || !navigation) return;
   button.setAttribute("aria-expanded", String(expanded));
+  button.setAttribute("aria-label", expanded ? "Close navigation" : "Open navigation");
   navigation.classList.toggle("expanded", expanded);
   navigation.inert = mobileNav.matches && !expanded;
 }
@@ -69,7 +71,7 @@ function pageContent(route: PublicRoute): string {
 function renderRoute(route: PublicRoute): void {
   const focusPage = currentRoute !== undefined;
   currentRoute = route;
-  root.innerHTML = `${renderHeader(route.page)}<main id="publicContent">${pageContent(route)}</main>${renderFooter()}`;
+  root.innerHTML = `<a class="skip-link" href="#publicContent" data-skip>Skip to content</a>${renderHeader(route.page)}<main id="publicContent" tabindex="-1">${pageContent(route)}</main>${renderFooter(route.page !== "quote" && route.page !== "success")}`;
   setMenuExpanded(false);
   const main = root.querySelector<HTMLElement>("main");
   if (main) {
@@ -106,6 +108,11 @@ async function prepareInquiryForm(form: HTMLFormElement): Promise<void> {
 
 document.addEventListener("click", (event) => {
   if (!(event.target instanceof Element)) return;
+  if (event.target.closest("[data-skip]")) {
+    event.preventDefault();
+    root.querySelector<HTMLElement>("main")?.focus();
+    return;
+  }
   const menuButton = event.target.closest<HTMLButtonElement>("#publicMenu");
   if (menuButton) {
     setMenuExpanded(menuButton.getAttribute("aria-expanded") !== "true");
@@ -122,8 +129,12 @@ document.addEventListener("click", (event) => {
     return;
   }
 
-  const pageButton = event.target.closest<HTMLButtonElement>("[data-page]");
+  const pageButton = event.target.closest<HTMLElement>("[data-page]");
   if (!pageButton?.dataset.page) return;
+  if (pageButton instanceof HTMLAnchorElement) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+  }
   const service = pageButton.dataset.service;
   navigateTo(pageButton.dataset.page, service ? { service } : {});
 });

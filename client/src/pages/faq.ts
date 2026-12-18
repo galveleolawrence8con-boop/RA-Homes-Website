@@ -1,3 +1,4 @@
+import { icon } from "../components/icons.js";
 import { renderPageHeading } from "../components/headings.js";
 
 const questions = [
@@ -28,5 +29,5 @@ const questions = [
 ] as const;
 
 export function renderFaq(): string {
-  return `${renderPageHeading("Frequently asked questions")}<section class="pub-wrap pub-section faq-layout"><div class="faq-list">${questions.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("")}</div><aside class="faq-side"><h2>Have a project in mind?</h2><button class="pub-btn primary" data-page="quote">Request a quote</button></aside></section>`;
+  return `${renderPageHeading("Frequently asked questions")}<section class="pub-wrap pub-section faq-layout"><div class="faq-list">${questions.map(([question, answer]) => `<details><summary><span>${question}</span><span class="faq-toggle">${icon("plus")}</span></summary><p>${answer}</p></details>`).join("")}</div><aside class="faq-side"><h2>Have a project in mind?</h2><button class="pub-btn secondary" data-page="quote">Request a quote</button></aside></section>`;
 }
