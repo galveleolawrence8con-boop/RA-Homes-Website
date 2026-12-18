@@ -2,7 +2,7 @@
 
 ## Client content and assets
 
-- Approve authentic photography for the hero, workshop and catalog. Current interiors and fabric textures are labeled illustrative.
+- The homepage hero uses the supplied seating photo. Approve authentic workshop and catalog photography to replace the remaining illustrative interiors and fabric textures.
 - Supply approved project photos, captions and permission to publish. The Projects page currently describes the types of work RA Home takes on.
 - Confirm the workshop address, map pin, Facebook page and ownership, service areas, company history, catalog offerings and service terms before publication. The current details come from the supplied material. Facebook page ownership still needs confirmation.
 - Approve the inquiry consent wording and public privacy notice, including who receives inquiries, permitted uses, retention and a contact for privacy requests.

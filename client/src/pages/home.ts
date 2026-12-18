@@ -11,10 +11,9 @@ export function renderHome(): string {
         <button class="pub-btn light-outline" data-page="services">Explore services</button>
       </div>
     </div>
-    <figure class="hero-photo">
-      <img src="/images/home/hero.webp" alt="Living room with an upholstered sofa and armchair" fetchpriority="high">
-      <figcaption>Illustrative interior</figcaption>
-    </figure>
+    <div class="hero-photo">
+      <img src="/images/home/ra-home-seating.jpg" width="1637" height="1091" alt="Cushioned timber seating and a glass coffee table framed by greenery" fetchpriority="high">
+    </div>
   </section>
   <section class="pub-wrap pub-section">
     <div class="pub-section-title"><h2>Our services</h2></div>
