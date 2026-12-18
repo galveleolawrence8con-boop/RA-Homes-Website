@@ -1,86 +1,85 @@
 import {
+  isMessengerDisplayName,
   validateInquiry,
-  type InquiryDraft,
+  type InquiryField,
 } from "../../../shared/inquiry.js";
 import { navigateTo } from "../router.js";
 
-interface InquiryConfirmation {
-  reference: string;
-  submittedAt: string;
-}
-
-function readValue(form: HTMLFormElement, name: string): string {
-  const element = form.elements.namedItem(name);
-  if (
-    element instanceof HTMLInputElement ||
-    element instanceof HTMLSelectElement ||
-    element instanceof HTMLTextAreaElement
-  ) {
-    return element.value.trim();
-  }
-  return "";
-}
-
-function makeDraft(form: HTMLFormElement): InquiryDraft {
-  const contactMethod = readValue(form, "contactMethod");
-  const segment = readValue(form, "segment");
-  const service = readValue(form, "service");
-  const photoInput = form.elements.namedItem("photos");
-  const photoNames =
-    photoInput instanceof HTMLInputElement
-      ? Array.from(photoInput.files ?? []).map((file) => file.name)
-      : [];
-
-  return {
-    customer: readValue(form, "customer"),
-    company: readValue(form, "company"),
-    email: readValue(form, "email"),
-    phone: readValue(form, "phone"),
-    contactMethod: contactMethod as InquiryDraft["contactMethod"],
-    facebookContact: readValue(form, "facebookContact"),
-    segment: segment as InquiryDraft["segment"],
-    service: service as InquiryDraft["service"],
-    furniture: readValue(form, "furniture"),
-    dimensions: readValue(form, "dimensions"),
-    material: readValue(form, "material"),
-    location: readValue(form, "location"),
-    description: readValue(form, "description"),
-    photoNames,
-  };
-}
-
-function showError(form: HTMLFormElement, message: string, fieldName?: string): void {
-  const errorBox = form.querySelector<HTMLElement>("#quoteError");
-  if (errorBox) errorBox.textContent = message;
-  if (fieldName) {
-    const field = form.elements.namedItem(fieldName);
-    if (field instanceof HTMLElement) field.focus();
-  }
-}
-
 export function bindInquiryForm(form: HTMLFormElement): void {
-  let submitting = false;
   const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const errorBox = form.querySelector<HTMLElement>("#quoteError");
+  if (!submitButton || !errorBox) return;
+
+  let submitting = false;
+  let attempted = false;
+
+  function readDraft() {
+    const data = new FormData(form);
+    const photoNames = data.getAll("photoNames").flatMap((file) =>
+      file instanceof File && file.name ? [file.name] : [],
+    );
+    data.delete("photoNames");
+    return { ...Object.fromEntries(data), photoNames, privacyConsent: data.has("privacyConsent") };
+  }
+
+  function setFieldErrors(errors: Record<string, unknown>, focus = false): void {
+    let firstInvalid: HTMLElement | undefined;
+    for (const field of form.querySelectorAll<HTMLElement>('[aria-describedby]')) {
+      const message = errors[(field as HTMLInputElement).name as InquiryField];
+      const feedback = document.getElementById(field.id + "-error");
+      if (!feedback) continue;
+      const invalid = typeof message === "string";
+      feedback.hidden = !invalid;
+      feedback.textContent = invalid ? message : "";
+      if (invalid) {
+        field.setAttribute("aria-invalid", "true");
+        firstInvalid ??= field;
+      } else {
+        field.removeAttribute("aria-invalid");
+      }
+    }
+    if (focus) firstInvalid?.focus();
+  }
+
+  function updateContactFields(): void {
+    const draft = readDraft() as Record<string, unknown>;
+    for (const [name, method] of [["email", "email"], ["phone", "phone"], ["facebookContact", "facebook"]]) {
+      const field = form.elements.namedItem(name);
+      if (!(field instanceof HTMLInputElement)) continue;
+      field.required = draft.contactMethod === method;
+      const marker = field.closest(".quote-field")?.querySelector<HTMLElement>(".required-mark");
+      if (marker) marker.hidden = !field.required;
+    }
+    const facebook = form.elements.namedItem("facebookContact");
+    const hint = document.getElementById("quote-facebookContact-hint");
+    if (facebook instanceof HTMLInputElement && hint) {
+      hint.classList.toggle("contact-hint-active",
+        facebook.required && isMessengerDisplayName(facebook.value.trim()));
+    }
+    if (attempted) {
+      const result = validateInquiry(draft);
+      setFieldErrors(result.valid ? {} : result.fields);
+    }
+  }
+
+  form.addEventListener("input", updateContactFields);
+  form.addEventListener("change", updateContactFields);
+  updateContactFields();
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (submitting || !submitButton) return;
+    if (submitting) return;
 
-    const draft = makeDraft(form);
-    const validation = validateInquiry(draft);
+    attempted = true;
+    const validation = validateInquiry(readDraft());
     if (!validation.valid) {
-      showError(form, validation.error, validation.field);
+      errorBox.textContent = validation.error;
+      setFieldErrors(validation.fields, true);
       return;
     }
 
-    const acknowledgement = form.elements.namedItem("ack");
-    if (!(acknowledgement instanceof HTMLInputElement) || !acknowledgement.checked) {
-      showError(form, "Please confirm that this inquiry is saved locally only.", "ack");
-      return;
-    }
-
-    const errorBox = form.querySelector<HTMLElement>("#quoteError");
-    if (errorBox) errorBox.textContent = "";
+    setFieldErrors({});
+    errorBox.textContent = "";
     submitting = true;
     submitButton.disabled = true;
     submitButton.setAttribute("aria-busy", "true");
@@ -90,24 +89,23 @@ export function bindInquiryForm(form: HTMLFormElement): void {
       const response = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validation.value),
+        body: JSON.stringify({ ...validation.value, website: new FormData(form).get("website") }),
       });
       const payload: unknown = await response.json().catch(() => null);
-      if (!response.ok || !isConfirmation(payload)) {
-        const message =
-          isErrorResponse(payload) && payload.error
-            ? payload.error
-            : "The inquiry could not be saved. Your entries are still here; please try again.";
-        showError(form, message);
+      const result = payload && typeof payload === "object" ? payload as Record<string, unknown> : {};
+      if (!response.ok || typeof result.reference !== "string" || typeof result.submittedAt !== "string") {
+        errorBox.textContent = typeof result.error === "string"
+          ? result.error
+          : "The inquiry could not be saved. Your entries are still here.";
+        if (result.fields && typeof result.fields === "object") {
+          setFieldErrors(result.fields as Record<string, unknown>, true);
+        }
         return;
       }
 
-      navigateTo("success", {
-        reference: payload.reference,
-        submittedAt: payload.submittedAt,
-      });
+      if (form.isConnected) navigateTo("success", { reference: result.reference, submittedAt: result.submittedAt });
     } catch {
-      showError(form, "The local inquiry server could not be reached. Your entries are still here; please try again.");
+      errorBox.textContent = "The inquiry server could not be reached. Your entries are still here.";
     } finally {
       submitting = false;
       submitButton.disabled = false;
@@ -115,19 +113,4 @@ export function bindInquiryForm(form: HTMLFormElement): void {
       submitButton.textContent = "Submit inquiry";
     }
   });
-}
-
-function isConfirmation(value: unknown): value is InquiryConfirmation {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    "reference" in value &&
-    typeof value.reference === "string" &&
-    "submittedAt" in value &&
-    typeof value.submittedAt === "string"
-  );
-}
-
-function isErrorResponse(value: unknown): value is { error?: string } {
-  return typeof value === "object" && value !== null && "error" in value;
 }

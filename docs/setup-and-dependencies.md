@@ -28,6 +28,7 @@
 | `concurrently` | 10.1.0 | Starts the frontend and server together |
 | `@types/node` | 26.6.12 | Node.js type definitions |
 | `@types/express` | 5.0.6 | Express type definitions |
+| `express-rate-limit` | 8.7.6 | Per-IP limits and retry headers for the inquiry API |
 
 ## Project layout
 
@@ -41,6 +42,19 @@ docs/         Setup and running instructions
 ```
 
 The original customer-site CSS is retained as custom CSS alongside Tailwind. The browser sends inquiry JSON to `POST /api/inquiries`; the server validates it and appends a record to `data/inquiries.jsonl`. There is no public list endpoint. The optional photo input stores file names only.
+
+## API limits
+
+| Environment variable | Default |
+| --- | --- |
+| `API_RATE_LIMIT` | 100 requests per IP |
+| `API_RATE_WINDOW_MS` | 60000 |
+| `INQUIRY_RATE_LIMIT` | 5 submission attempts per IP |
+| `INQUIRY_RATE_WINDOW_MS` | 900000 |
+
+The inquiry limit counts invalid attempts as well as saved inquiries. Tune the quota for shared networks based on actual traffic. Requests over a limit receive a 429 response and a `Retry-After` header.
+
+The local server uses a separate in-memory counter for each limit. Before running multiple backend instances, supply shared stores to `createRateLimits` with distinct key prefixes for the API and inquiry counters. If serving behind a reverse proxy, set `TRUSTED_PROXY_ADDRESSES` to the actual proxy addresses or CIDRs and configure the proxy to overwrite incoming forwarded headers. By default Express uses the connection address.
 
 ## Not implemented
 

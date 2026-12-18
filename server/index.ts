@@ -1,12 +1,19 @@
 import express, { type ErrorRequestHandler } from "express";
-import { inquiryRouter } from "./routes/inquiries.js";
+import { createInquiryRouter } from "./routes/inquiries.js";
+import { createRateLimits } from "./rate-limits.js";
 
 const app = express();
-const port = 3000;
+const port = Number(process.env.API_PORT ?? 3000);
 
 app.disable("x-powered-by");
-app.use(express.json({ limit: "64kb" }));
-app.use("/api/inquiries", inquiryRouter);
+const trustedProxies = process.env.TRUSTED_PROXY_ADDRESSES?.split(",").map((ip) => ip.trim()).filter(Boolean);
+if (trustedProxies?.length) app.set("trust proxy", trustedProxies);
+const limits = createRateLimits();
+app.use("/api", (_request, response, next) => {
+  response.set({ "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
+  next();
+}, limits.api);
+app.use("/api/inquiries", createInquiryRouter(limits.inquiry));
 app.use("/api", (_request, response) => {
   response.status(404).json({ error: "API route not found." });
 });
@@ -16,10 +23,14 @@ const handleErrors: ErrorRequestHandler = (error: unknown, _request, response, _
     typeof error === "object" && error !== null && "status" in error && typeof error.status === "number"
       ? error.status
       : 500;
-  const message = status === 413 ? "The inquiry is too large. Please shorten it and try again." : "The inquiry could not be saved locally.";
-
-  if (status >= 500) console.error("Local inquiry save failed.", error);
-  response.status(status).json({ error: message });
+  if (status === 413) {
+    response.status(413).json({ error: "The inquiry is too large. Please shorten it and try again." });
+  } else if (status === 400 || status === 415) {
+    response.status(status).json({ error: "The inquiry format could not be read. Please reload the form and try again." });
+  } else {
+    console.error("Inquiry API request failed.", error instanceof Error ? error.name : "UnknownError");
+    response.status(500).json({ error: "The inquiry could not be saved. Please try again later." });
+  }
 };
 
 app.use(handleErrors);

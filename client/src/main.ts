@@ -78,4 +78,13 @@ document.addEventListener("click", (event) => {
   navigateTo(pageButton.dataset.page, service ? { service } : {});
 });
 
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  const menu = root.querySelector<HTMLButtonElement>('#publicMenu[aria-expanded="true"]');
+  if (!menu) return;
+  root.querySelector("#publicNavLinks")?.classList.remove("expanded");
+  menu.setAttribute("aria-expanded", "false");
+  menu.focus();
+});
+
 startRouter(renderRoute);
