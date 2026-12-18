@@ -6,7 +6,7 @@ const navigation = [
   ["about", "About us"],
   ["services", "Services"],
   ["catalog", "Catalog"],
-  ["projects", "Project gallery"],
+  ["projects", "Projects"],
   ["faq", "FAQs"],
   ["contact", "Contact"],
 ] as const;

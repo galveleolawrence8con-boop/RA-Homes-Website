@@ -41,7 +41,7 @@ references/   Unchanged source mockup (ignored by Git)
 docs/         Setup and running instructions
 ```
 
-The original customer-site CSS is retained as custom CSS alongside Tailwind. The browser sends inquiry JSON to `POST /api/inquiries`; the server validates it and appends a record to `data/inquiries.jsonl`. There is no public list endpoint. The optional photo input stores file names only.
+The original customer-site CSS is retained as custom CSS alongside Tailwind. Set `INQUIRY_DATA_DIR` to an existing, absolute path outside the client tree. Express opens the private `inquiries.jsonl` file on startup. `GET /api/inquiries/availability` reports whether storage is configured. `POST /api/inquiries` returns a reference after the validated record is written and synced to disk.
 
 ## API limits
 

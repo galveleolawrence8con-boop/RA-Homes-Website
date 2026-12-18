@@ -3,9 +3,9 @@ import {
   validateInquiry,
   type InquiryField,
 } from "../../../shared/inquiry.js";
-import { navigateTo } from "../router.js";
 
-export function bindInquiryForm(form: HTMLFormElement): void {
+
+export function bindInquiryForm(form: HTMLFormElement, onSuccess: (reference: string) => void): void {
   const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const errorBox = form.querySelector<HTMLElement>("#quoteError");
   if (!submitButton || !errorBox) return;
@@ -15,11 +15,7 @@ export function bindInquiryForm(form: HTMLFormElement): void {
 
   function readDraft() {
     const data = new FormData(form);
-    const photoNames = data.getAll("photoNames").flatMap((file) =>
-      file instanceof File && file.name ? [file.name] : [],
-    );
-    data.delete("photoNames");
-    return { ...Object.fromEntries(data), photoNames, privacyConsent: data.has("privacyConsent") };
+    return { ...Object.fromEntries(data), privacyConsent: data.has("privacyConsent") };
   }
 
   function setFieldErrors(errors: Record<string, unknown>, focus = false): void {
@@ -93,7 +89,7 @@ export function bindInquiryForm(form: HTMLFormElement): void {
       });
       const payload: unknown = await response.json().catch(() => null);
       const result = payload && typeof payload === "object" ? payload as Record<string, unknown> : {};
-      if (!response.ok || typeof result.reference !== "string" || typeof result.submittedAt !== "string") {
+      if (response.status !== 201 || typeof result.reference !== "string" || !result.reference) {
         errorBox.textContent = typeof result.error === "string"
           ? result.error
           : "The inquiry could not be saved. Your entries are still here.";
@@ -103,7 +99,7 @@ export function bindInquiryForm(form: HTMLFormElement): void {
         return;
       }
 
-      if (form.isConnected) navigateTo("success", { reference: result.reference, submittedAt: result.submittedAt });
+      if (form.isConnected) onSuccess(result.reference);
     } catch {
       errorBox.textContent = "The inquiry server could not be reached. Your entries are still here.";
     } finally {

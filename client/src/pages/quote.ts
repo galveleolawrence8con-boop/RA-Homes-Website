@@ -39,8 +39,8 @@ export function renderQuote(selectedService = ""): string {
     .map((method) => `<option value="${method}">${contactLabels[method]}</option>`)
     .join("");
 
-  return `${renderPageHeading("Request a quotation", "Tell us about the piece, space or project you want to improve. RA Home will review the information before preparing a customized quotation.", "PROJECT INQUIRY")}<div class="pub-wrap pub-section quote-layout"><form id="quoteForm" class="quote-form" novalidate>
-    <div class="pub-form-head"><h2>Contact details</h2><p>Provide a name and a preferred contact method.</p></div>
+  return `${renderPageHeading("Request a quotation", "Tell us about your upholstery, restoration or custom furniture project.")}<div class="pub-wrap pub-section quote-layout"><div id="quoteAvailability" role="status">Checking form availability?</div><form id="quoteForm" class="quote-form" hidden novalidate>
+    <div class="pub-form-head"><h2>Contact details</h2></div>
     <div class="pub-form-grid">
       ${field("customer", "Full name", '<input placeholder="Your name" autocomplete="name">', { required: true })}
       ${field("company", "Company / organization", '<input autocomplete="organization">')}
@@ -50,7 +50,7 @@ export function renderQuote(selectedService = ""): string {
       ${field("facebookContact", "Facebook profile URL / Messenger name", '<input autocomplete="off">', { full: true, hint: "If you prefer Messenger and enter a display name, also provide a valid email or mobile number." })}
       ${field("segment", "Customer type", '<select><option value="">Select customer type</option>' + customerOptions + '</select>', { required: true, full: true })}
     </div>
-    <div class="pub-form-head second"><h2>Project requirements</h2><p>Include the details you currently have. Missing details can be discussed during consultation.</p></div>
+    <div class="pub-form-head second"><h2>Project requirements</h2></div>
     <div class="pub-form-grid">
       ${field("service", "Service or product", '<select><option value="">Select a service</option>' + serviceOptions + '</select>', { required: true, full: true })}
       ${field("furniture", "Furniture / space", '<input placeholder="e.g. 3-seater sofa">', { required: true })}
@@ -58,14 +58,13 @@ export function renderQuote(selectedService = ""): string {
       ${field("material", "Preferred material", '<input placeholder="e.g. linen, leather, fabric">')}
       ${field("location", "Location", '<input placeholder="City / province">')}
       ${field("description", "Project description", '<textarea rows="5" placeholder="Tell us about the condition, quantity, design or other requirements."></textarea>', { required: true, full: true })}
-      ${field("photoNames", "Reference photos (optional)", '<input type="file" accept="image/*" multiple>', { full: true, hint: "Choose up to 8 photos. Only file names are saved." })}
     </div>
     <div class="quote-trap" hidden><label for="quote-website">Leave this field empty</label><input id="quote-website" name="website" autocomplete="off" tabindex="-1"></div>
     <div class="quote-consent">
-      <label class="disclosure-check"><input id="quote-privacyConsent" type="checkbox" required name="privacyConsent" aria-describedby="quote-privacyConsent-error"><span>I understand this prototype saves my inquiry on this computer, and photo contents are never uploaded.<span class="required-mark" aria-hidden="true"> *</span></span></label>
+      <label class="disclosure-check"><input id="quote-privacyConsent" type="checkbox" required name="privacyConsent" aria-describedby="quote-privacyConsent-error"><span>I agree that RA Home may use the information I provide to respond to this inquiry.<span class="required-mark" aria-hidden="true"> *</span></span></label>
       <span id="quote-privacyConsent-error" class="quote-field-error" hidden></span>
     </div>
     <div id="quoteError" role="alert" class="quote-error" aria-live="polite"></div>
     <button type="submit" class="pub-btn primary">Submit inquiry</button>
-  </form><aside class="quote-aside"><div><h2>What happens next?</h2><ol><li>RA Home reviews your request and discusses the project requirements.</li><li>Share photos, measurements and preferred materials.</li><li>Receive a customized quotation for review.</li><li>Once approved, arrange your 50% down payment and project schedule.</li></ol><a class="pub-btn primary quote-facebook" href="${business.facebookUrl}" target="_blank" rel="noopener noreferrer">Message RA Home on Facebook</a><p class="form-note">Facebook messages stay on Facebook and do not create a local inquiry record.</p></div><div><h3>Estimated turnaround</h3><dl><div><dt>Dining chairs</dt><dd>3–5 days</dd></div><div><dt>Headboards</dt><dd>7–12 days</dd></div><div><dt>Sofas</dt><dd>7–14 days</dd></div><div><dt>Commercial</dt><dd>Custom timeline</dd></div></dl><p>Dates are guides, subject to project scope and availability.</p></div></aside></div>`;
+  </form><aside class="quote-aside"><div><h2>Message us</h2><p>Have photos or questions about your project? Send them on Facebook.</p><a class="pub-btn primary" href="${business.facebookUrl}" target="_blank" rel="noopener noreferrer">Message on Facebook</a></div></aside></div>`;
 }

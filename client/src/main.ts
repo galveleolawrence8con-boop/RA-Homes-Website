@@ -19,6 +19,7 @@ const root: HTMLElement = rootElement;
 
 let currentRoute: PublicRoute | undefined;
 let galleryFilter = "All";
+let inquiryReference: string | undefined;
 
 function pageContent(route: PublicRoute): string {
   switch (route.page) {
@@ -39,7 +40,7 @@ function pageContent(route: PublicRoute): string {
     case "quote":
       return renderQuote(route.query.get("service") ?? "");
     case "success":
-      return renderSuccess(route.query.get("reference") ?? "", route.query.get("submittedAt") ?? "");
+      return inquiryReference ? renderSuccess(inquiryReference) : renderQuote();
     case "service-detail":
       return renderServiceDetail(route.index ?? -1);
     case "catalog-detail":
@@ -51,7 +52,27 @@ function renderRoute(route: PublicRoute): void {
   currentRoute = route;
   root.innerHTML = `${renderHeader(route.page)}<main id="publicContent">${pageContent(route)}</main>${renderFooter()}`;
   const inquiryForm = root.querySelector<HTMLFormElement>("#quoteForm");
-  if (inquiryForm) bindInquiryForm(inquiryForm);
+  if (inquiryForm) prepareInquiryForm(inquiryForm);
+}
+
+async function prepareInquiryForm(form: HTMLFormElement): Promise<void> {
+  const status = root.querySelector<HTMLElement>("#quoteAvailability");
+  try {
+    const response = await fetch("/api/inquiries/availability", { signal: AbortSignal.timeout(5000) });
+    const result = response.ok ? await response.json() : null;
+    if (result?.available === true && form.isConnected) {
+      bindInquiryForm(form, (reference) => {
+        inquiryReference = reference;
+        navigateTo("success");
+      });
+      form.hidden = false;
+      status?.remove();
+      return;
+    }
+  } catch {
+    // The alternate contact channel is also available when the API cannot be reached.
+  }
+  if (status?.isConnected) status.textContent = "The quote form is unavailable. Please message us on Facebook.";
 }
 
 document.addEventListener("click", (event) => {
@@ -69,6 +90,7 @@ document.addEventListener("click", (event) => {
   if (galleryButton && currentRoute?.page === "projects") {
     galleryFilter = galleryButton.dataset.gallery ?? "All";
     renderRoute(currentRoute);
+    root.querySelector<HTMLButtonElement>('[data-gallery][aria-pressed="true"]')?.focus();
     return;
   }
 

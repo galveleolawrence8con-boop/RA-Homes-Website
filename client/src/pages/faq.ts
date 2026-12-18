@@ -3,15 +3,15 @@ import { renderPageHeading } from "../components/headings.js";
 const questions = [
   [
     "How do I request a quotation?",
-    "Share your furniture or project details, preferred service, photos and measurements through the inquiry form. RA Home discusses your requirements and prepares a customized quotation.",
+    "Share your project details and any measurements you have.",
   ],
   [
     "How are prices determined?",
-    "Projects are individually quoted according to furniture size, material choices and the complexity of the work. The website does not display fixed prices or offer checkout.",
+    "Quotes depend on the furniture size, materials and scope of work.",
   ],
   [
     "What are the payment terms?",
-    "A 50% down payment is required upon project confirmation. The remaining 50% is payable upon completion or prior to delivery or installation. Payments are arranged directly with RA Home.",
+    "A 50% deposit is due at confirmation. The balance is due on completion or before delivery or installation.",
   ],
   [
     "How long does upholstery take?",
@@ -28,5 +28,5 @@ const questions = [
 ] as const;
 
 export function renderFaq(): string {
-  return `${renderPageHeading("Frequently asked questions", "Learn about consultations, quotations, project timelines and payment arrangements.", "CUSTOMER INFORMATION")}<section class="pub-wrap pub-section faq-layout"><div class="faq-list">${questions.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("")}</div><aside class="faq-side"><h2>Need something specific?</h2><p>Tell RA Home about the item, room or commercial project you have in mind.</p><button class="pub-btn primary" data-page="quote">Request a quote</button></aside></section>`;
+  return `${renderPageHeading("Frequently asked questions")}<section class="pub-wrap pub-section faq-layout"><div class="faq-list">${questions.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("")}</div><aside class="faq-side"><h2>Have a project in mind?</h2><button class="pub-btn primary" data-page="quote">Request a quote</button></aside></section>`;
 }

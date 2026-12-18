@@ -1,6 +1,7 @@
 import express, { type ErrorRequestHandler } from "express";
 import { createInquiryRouter } from "./routes/inquiries.js";
 import { createRateLimits } from "./rate-limits.js";
+import { resolveInquiryFile } from "./services/inquiry-store.js";
 
 const app = express();
 const port = Number(process.env.API_PORT ?? 3000);
@@ -13,7 +14,8 @@ app.use("/api", (_request, response, next) => {
   response.set({ "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
   next();
 }, limits.api);
-app.use("/api/inquiries", createInquiryRouter(limits.inquiry));
+const inquiryFile = await resolveInquiryFile();
+app.use("/api/inquiries", createInquiryRouter(limits.inquiry, inquiryFile));
 app.use("/api", (_request, response) => {
   response.status(404).json({ error: "API route not found." });
 });

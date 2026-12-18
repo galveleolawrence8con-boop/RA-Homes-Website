@@ -1,6 +1,6 @@
-# RA Home local website
+# RA Home Accent and Upholstery
 
-This project converts the customer-facing RA Home showroom from the supplied mockup into a small TypeScript, Vite, Tailwind CSS and Express site. It includes Home, About us, Services, Catalog, Project Gallery, FAQs, Contact and quotation pages.
+The RA Home website presents upholstery, furniture restoration and textile services. The TypeScript frontend uses Vite and Tailwind CSS. Express handles quotation inquiries.
 
 ## Run locally
 
@@ -13,4 +13,4 @@ npm run dev
 
 Open <http://127.0.0.1:5173>. Vite serves the website on port 5173 and proxies `/api` requests to the Express server on port 3000. Stop both processes with Ctrl+C.
 
-Quotation inquiries are saved to the ignored local file `data/inquiries.jsonl`. The server returns a reference number after the record is appended. Nothing is emailed or sent to RA Home. Reference photo names are stored; the photo files are not uploaded. Facebook messages stay on Facebook and do not create local inquiry records.
+The quote page offers Facebook contact until inquiry storage is configured. See [running commands](docs/running-commands.md) for local configuration and [launch requirements](docs/launch-requirements.md) for client approvals and hosting checks.

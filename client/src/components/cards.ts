@@ -14,7 +14,7 @@ export function renderImage(image: ServiceDefinition["image"] | CatalogCategory[
 }
 
 function renderCard(item: ServiceDefinition | CatalogCategory, index: number, type: "services" | "catalog"): string {
-  const caption = item.image === "hero" ? "Illustrative interior photograph" : "Brand fabric texture";
+  const caption = item.image === "hero" ? "Illustrative interior" : "Illustrative fabric texture";
   const action = type === "services" ? "Explore service" : "View category";
   return `<article class="pub-card"><figure>${renderImage(item.image, caption)}<figcaption>${caption}</figcaption></figure><div class="pub-card-body"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p><button class="pub-btn outline" data-page="${type}/${index}">${action}</button></div></article>`;
 }

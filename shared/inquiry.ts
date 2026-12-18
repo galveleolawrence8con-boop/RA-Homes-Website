@@ -35,7 +35,6 @@ export interface InquiryDraft {
   material: string;
   location: string;
   description: string;
-  photoNames: string[];
   privacyConsent: true;
 }
 
@@ -102,7 +101,7 @@ export function validateInquiry(input: unknown): InquiryValidationResult {
 
   const raw = input as Record<string, unknown>;
   if (Object.keys(raw).some((key) => !Object.hasOwn(textLimits, key) &&
-    !["photoNames", "privacyConsent", "website"].includes(key))) {
+    !["privacyConsent", "website"].includes(key))) {
     return invalid({}, "The inquiry contains an unexpected field.");
   }
   if (Object.hasOwn(raw, "website") && raw.website !== "") {
@@ -141,19 +140,6 @@ export function validateInquiry(input: unknown): InquiryValidationResult {
     }
   }
 
-  const submittedPhotos = Object.hasOwn(raw, "photoNames") ? raw.photoNames : [];
-  const photoNames: string[] = [];
-  if (!Array.isArray(submittedPhotos) || submittedPhotos.length > 8) {
-    fields.photoNames = "Choose up to 8 reference photos.";
-  } else {
-    for (const name of submittedPhotos) {
-      if (typeof name !== "string" || !name.trim() || name.length > 200 || /[/\\]/.test(name) || singleLineControls.test(name)) {
-        fields.photoNames = "Use photo file names of 1 to 200 characters without path separators.";
-        break;
-      }
-      photoNames.push(name);
-    }
-  }
   if (raw.privacyConsent !== true) fields.privacyConsent = "Confirm how your inquiry will be stored before submitting.";
   if (Object.keys(fields).length) return invalid(fields);
 
@@ -164,7 +150,6 @@ export function validateInquiry(input: unknown): InquiryValidationResult {
       contactMethod: contactMethod as ContactMethod,
       segment: segment as CustomerType,
       service: service as InquiryService,
-      photoNames,
       privacyConsent: true,
     },
   };
