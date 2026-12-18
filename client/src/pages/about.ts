@@ -1,0 +1,8 @@
+import { renderImage } from "../components/cards.js";
+import { renderPageHeading } from "../components/headings.js";
+
+export function renderAbout(): string {
+  return `${renderPageHeading("Craftsmanship, integrity and comfort.", "Professional furniture restoration, upholstery and customized textile solutions since 2016.", "ABOUT RA HOME")}
+    <div class="pub-wrap pub-section detail-public"><figure class="about-photo">${renderImage("hero", "Illustrative upholstered living room")}<figcaption>Illustrative interior</figcaption></figure><div><h2>Our story</h2><p>RA Home began as Aileen’s Dry Goods and Upholstery in 2016 and incorporated in 2022. The business has expanded from residential upholstery into solutions for hotels, restaurants, corporate spaces, condominiums and high-end homes.</p><p>Founder Aileen Malenab provides leadership and maintains the company’s focus on reliability, quality and integrity. Skilled craftsmen carry out the work, including a master upholsterer with over 15 years of industry experience.</p></div></div>
+    <section class="pub-wrap pub-section no-top"><div class="pub-grid three"><article class="value-card"><h3>Mission</h3><p>Provide professional upholstery and restoration through skilled craftsmanship, honest workmanship and dependable service.</p></article><article class="value-card"><h3>Vision</h3><p>Become a trusted leader in premium upholstery and restoration for homes, hospitality and corporate spaces.</p></article><article class="value-card"><h3>Integrity</h3><p>Conduct every project with honesty, transparency, responsibility and attention to quality.</p></article></div></section>`;
+}

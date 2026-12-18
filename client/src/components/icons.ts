@@ -1,0 +1,11 @@
+type IconName = "menu" | "box" | "check";
+
+const paths: Record<IconName, string> = {
+  menu: "<path d=\"M3 6h18M3 12h18M3 18h18\" />",
+  box: "<path d=\"m12 2 10 5-10 5L2 7l10-5Z M2 7v10l10 5 10-5V7 M12 12v10 M7 4.5l10 5\" />",
+  check: "<path d=\"M8 5h8M9 3h6v4H9Z M8 5H5v17h14V5h-3 M8 15l3 3 5-6\" />",
+};
+
+export function icon(name: IconName): string {
+  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
+}
