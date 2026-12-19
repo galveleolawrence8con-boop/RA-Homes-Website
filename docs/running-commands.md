@@ -10,7 +10,7 @@
 From the project root, install dependencies and start Vite and Express together:
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -18,7 +18,7 @@ Open <http://127.0.0.1:5173>. The website runs on port 5173 and the inquiry API 
 
 If Vite reports that another instance is running or a port is already in use, check whether the site is already open at that address. To restart it, stop the previous `npm run dev` session with Ctrl+C before starting a new one.
 
-To enable the quotation form locally, point Express at an existing private directory. Use synthetic information for local verification. Run from the repository root in PowerShell.
+To test the retained inquiry API with local storage, point Express at a private directory and use synthetic inquiry data. Run from the repository root in PowerShell.
 
 ```powershell
 New-Item -ItemType Directory -Path data -Force | Out-Null

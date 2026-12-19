@@ -33,8 +33,8 @@ export function renderHome(): string {
     <div class="pub-section-title editorial-title"><h2>Our services</h2></div>
     <div class="showroom-services">${renderServiceCards()}</div>
   </section>
-  <section class="process-section"><div class="pub-wrap process-inner">
-    <div class="pub-section-title"><h2>From inquiry to delivery</h2>
+  <section class="process-section" aria-labelledby="process-heading"><div class="pub-wrap process-inner">
+    <div class="pub-section-title process-heading"><h2 id="process-heading">From inquiry to delivery</h2>
       ${renderInquiryLink("Request a Quote", {}, "tertiary")}
     </div>
     <ol class="process-steps">${processSteps.map(([title, description]) => `<li><div><h3>${title}</h3><p>${description}</p></div></li>`).join("")}</ol>

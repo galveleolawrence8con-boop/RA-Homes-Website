@@ -279,8 +279,8 @@
 .restoration-story dt { color: #f1d381; font-weight: 700; }
 
 .process-section { background: #ede6d9; }
-.process-inner { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr); gap: clamp(1.25rem, 6vw, 6rem); padding-block: clamp(2.25rem, 5vw, 4.5rem); }
-.process-inner .pub-btn { margin-top: .6rem; }
+.process-inner { padding-block: clamp(2rem, 4vw, 3.75rem); }
+.process-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1.5rem; margin-bottom: clamp(.9rem, 2.5vw, 2rem); }
 .process-steps {
   margin: 0;
   padding: 0;
@@ -291,6 +291,11 @@
 .process-steps li:first-child { border-top: 1px solid #d0c5b2; }
 .process-steps li::before { content: counter(workshop-step, decimal-leading-zero); color: var(--brass-dark); font-size: .8rem; font-weight: 700; padding-top: .3rem; }
 .process-steps p, .market-index p { margin: .55rem 0 0; font-size: .94rem; }
+@media (min-width: 960px) {
+  .process-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); }
+  .process-steps li { display: block; border-top: 1px solid #d0c5b2; border-bottom: 0; padding-block: .85rem 0; }
+  .process-steps li::before { display: block; padding: 0; margin-bottom: .65rem; }
+}
 .market-index, .textile-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
 .market-index { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .market-index article { border-block: 1px solid var(--rule); padding-block: .65rem 1rem; }
@@ -339,7 +344,7 @@
   .showroom-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
-  .restoration-story, .process-inner, .material-study, .about-editorial, .craft-inner { grid-template-columns: minmax(0, 1fr); }
+  .restoration-story, .material-study, .about-editorial, .craft-inner { grid-template-columns: minmax(0, 1fr); }
   .showroom-detail {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "lead" "photo" "scope";
