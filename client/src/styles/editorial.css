@@ -13,7 +13,7 @@
 .skip-link:focus { transform: none; }
 #publicContent { scroll-margin-top: 80px; }
 #publicContent:focus { outline: none; }
-:is(.pub-page-head h1, .hero-copy h1) { overflow-wrap: break-word; }
+.hero-copy h1 { overflow-wrap: break-word; }
 
 /* Action hierarchy */
 .pub-btn {
@@ -109,7 +109,7 @@
 .card-link { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .card-link figure { height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-media); }
 .catalog-card .card-link figure { aspect-ratio: 5 / 3; }
-.card-link figure figcaption, .catalog-lead figcaption { left: .65rem; right: auto; bottom: .65rem; border-radius: 3px; background: #0e243fe8; padding: .3rem .55rem; }
+.card-link figure figcaption { left: .65rem; right: auto; bottom: .65rem; border-radius: 3px; background: #0e243fe8; padding: .3rem .55rem; }
 .card-content { display: flex; gap: .95rem; align-items: flex-start; justify-content: space-between; padding: 1.15rem 0 1rem; border-bottom: 1px solid var(--rule); flex: 1; }
 .card-content > div { min-width: 0; }
 #publicApp .card-content h3 { font-size: clamp(1.35rem, 2.1vw, 2rem) !important; line-height: 1.12; margin: 0; }
@@ -133,14 +133,6 @@
 #publicApp .service-index-featured .service-card:not(:first-child) h3 { font-size: clamp(1.15rem, 1.8vw, 1.65rem) !important; }
 .service-index-featured .service-card:not(:first-child) .card-arrow { width: 32px; height: 32px; }
 
-.pub-page-head { background: var(--surface); border-bottom: 1px solid var(--rule); }
-.page-heading-copy { min-width: 0; padding-block: clamp(2.25rem, 5vw, 5.25rem); }
-#publicApp .pub-page-head h1 { font-size: clamp(2.5rem, 5.8vw, 6.2rem); letter-spacing: -.05em; line-height: 1.04 !important; margin: 0; }
-#publicApp .pub-page-head p { color: var(--muted-ink) !important; max-inline-size: 38rem; margin-top: 1rem; font-size: clamp(.99rem, 1.4vw, 1.16rem); }
-.page-heading-inner:has(.catalog-lead) { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.25rem, 5vw, 4rem); align-items: center; }
-.catalog-lead { position: relative; overflow: hidden; aspect-ratio: 2 / 1; margin-block: 1.25rem; border-radius: var(--radius-media); }
-.catalog-lead img { width: 100%; height: 100%; object-fit: cover; object-position: center 68%; }
-.catalog-lead figcaption { position: absolute; font-size: .7rem; color: white; }
 .listing-section { padding-block-start: clamp(2rem, 4vw, 4rem); }
 .pub-cta { padding: 1.35rem clamp(1.1rem, 3vw, 2rem); border: 1px solid var(--rule); border-radius: var(--radius-media); background: #eee8de; }
 
@@ -229,11 +221,9 @@
 }
 @media (max-width: 680px) {
   .service-index, .service-index-featured, .catalog-index, .values-index,
-  .page-heading-inner:has(.catalog-lead), .faq-layout, .contact-layout,
   .public-footer .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .service-index-featured .service-card:first-child { grid-row: auto; }
   .service-index-featured .service-card:first-child .card-link { min-height: clamp(270px, 78vw, 400px); }
-  .catalog-lead { margin-top: -1rem; }
         .band-grid > :last-child { padding-inline-start: 0; border-inline-start: 0; }
 }
 @media (max-width: 430px) {
@@ -320,3 +310,6 @@
   .pub-nav-actions { display: none; }
   .pub-btn.pub-mobile { margin-inline-start: auto; }
 }
+
+#publicApp .content-title { font-size: clamp(1.9rem, 3.5vw, 3rem); letter-spacing: -.025em; margin: 0 0 .7rem; }
+.editorial-title .content-title { margin: 0 !important; }

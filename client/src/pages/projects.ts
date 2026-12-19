@@ -12,7 +12,7 @@ export function renderProjects(filter: string): string {
     </article>`,
   ).join("");
 
-  return `${renderPageHeading("Projects", "Explore the kinds of spaces RA Home works on.")}<section class="pub-wrap pub-section project-layout">
+  return `${renderPageHeading("Projects")}<section class="pub-wrap pub-section project-layout">
     <div class="project-selector">
       <h2>Project types</h2>
       <div class="filter-pills project-filters" role="group" aria-label="Filter project types">${filters}</div>

@@ -39,7 +39,7 @@ export function renderQuote(selectedService = ""): string {
     .map((method) => `<option value="${method}">${contactLabels[method]}</option>`)
     .join("");
 
-  return `${renderPageHeading("Request a quotation", "Tell us about your upholstery, restoration or custom furniture project.")}<div class="pub-wrap pub-section quote-layout"><div class="quote-main"><div id="quoteAvailability" role="status">Checking form availability&hellip;</div><form id="quoteForm" class="quote-form" hidden novalidate>
+  return `${renderPageHeading("Request a quotation")}<div class="pub-wrap pub-section quote-layout"><div class="quote-main"><div id="quoteAvailability" role="status">Checking form availability&hellip;</div><form id="quoteForm" class="quote-form" hidden novalidate>
     <fieldset class="quote-group"><legend>Project details</legend>
     <div class="pub-form-grid">
       ${field("service", "Service or product", '<select><option value="">Select a service</option>' + serviceOptions + '</select>', { required: true, full: true })}
