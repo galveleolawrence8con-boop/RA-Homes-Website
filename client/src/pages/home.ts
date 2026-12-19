@@ -2,6 +2,7 @@ import { renderCatalogCards, renderServiceCards } from "../components/cards.js";
 import { renderFacebookLink } from "../components/contact-links.js";
 import { projectSectors } from "../data/business.js";
 import { icon } from "../components/icons.js";
+import { renderInquiryLink } from "../components/inquiry-dialog.js";
 
 const processSteps = [
   ["Consultation", "Message us about the piece, space or textile order."],
@@ -34,7 +35,7 @@ export function renderHome(): string {
   </section>
   <section class="process-section"><div class="pub-wrap process-inner">
     <div class="pub-section-title"><h2>From inquiry to delivery</h2>
-      <a class="pub-btn tertiary" href="#quote" data-page="quote">Request a quote ${icon("arrow")}</a>
+      ${renderInquiryLink("Request a Quote", {}, "tertiary")}
     </div>
     <ol class="process-steps">${processSteps.map(([title, description]) => `<li><div><h3>${title}</h3><p>${description}</p></div></li>`).join("")}</ol>
   </div></section>

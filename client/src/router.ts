@@ -47,7 +47,6 @@ function readRoute(): PublicRoute {
 
 export function startRouter(render: (route: PublicRoute) => void): void {
   const update = () => render(readRoute());
-  window.addEventListener("popstate", update);
   window.addEventListener("hashchange", update);
   window.addEventListener("ra-route-change", update);
 
@@ -56,7 +55,7 @@ export function startRouter(render: (route: PublicRoute) => void): void {
 }
 
 export function navigateTo(path: string, values: Record<string, string> = {}): void {
-  if (!/^(home|about|services|catalog|projects|faq|contact|quote|success|services\/\d+|catalog\/\d+)$/.test(path)) {
+  if (!/^(home|about|services|catalog|projects|faq|contact|services\/\d+|catalog\/\d+)$/.test(path)) {
     return;
   }
   const query = new URLSearchParams(values);

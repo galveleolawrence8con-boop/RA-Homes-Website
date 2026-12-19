@@ -5,7 +5,7 @@ import { bindBackToTop, renderBackToTop } from "./components/back-to-top.js";
 import { renderHeader } from "./components/header.js";
 import { projectSectors } from "./data/business.js";
 import { renderFooter } from "./components/footer.js";
-import { bindInquiryForm } from "./features/inquiry.js";
+import { createInquiryDialog } from "./components/inquiry-dialog.js";
 import { observePageMotion } from "./features/motion.js";
 import { renderAbout } from "./pages/about.js";
 import { renderCatalog, renderCatalogDetail } from "./pages/catalog.js";
@@ -13,19 +13,17 @@ import { renderContact } from "./pages/contact.js";
 import { renderFaq } from "./pages/faq.js";
 import { renderHome } from "./pages/home.js";
 import { applyProjectFilter, renderProjects } from "./pages/projects.js";
-import { renderQuote } from "./pages/quote.js";
 import { renderServiceDetail, renderServices } from "./pages/services.js";
-import { renderSuccess } from "./pages/success.js";
 import { navigateTo, startRouter, type PublicRoute } from "./router.js";
 
 const rootElement = document.querySelector<HTMLElement>("#publicApp");
 if (!rootElement) throw new Error("The RA Home page root element is missing.");
 const root: HTMLElement = rootElement;
 const refreshBackToTop = bindBackToTop(root);
+const inquiry = createInquiryDialog(root);
 
 let currentRoute: PublicRoute | undefined;
 let galleryFilter = "All";
-let inquiryReference: string | undefined;
 const mobileNav = matchMedia("(max-width: 900px)");
 
 function setMenuExpanded(expanded: boolean): void {
@@ -47,6 +45,7 @@ mobileNav.addEventListener("change", () => {
 function pageContent(route: PublicRoute): string {
   switch (route.page) {
     case "home":
+    case "quote":
       return renderHome();
     case "about":
       return renderAbout();
@@ -60,11 +59,8 @@ function pageContent(route: PublicRoute): string {
     case "faq":
       return renderFaq();
     case "contact":
-      return renderContact();
-    case "quote":
-      return renderQuote(route.query.get("service") ?? "", route.query.get("category") ?? "");
     case "success":
-      return inquiryReference ? renderSuccess(inquiryReference) : renderQuote();
+      return renderContact();
     case "service-detail":
       return renderServiceDetail(route.index ?? -1);
     case "catalog-detail":
@@ -74,8 +70,11 @@ function pageContent(route: PublicRoute): string {
 
 function renderRoute(route: PublicRoute): void {
   const focusPage = currentRoute !== undefined;
-  currentRoute = route;
-  root.innerHTML = `<a class="skip-link" href="#publicContent" data-skip>Skip to content</a>${renderHeader(route.page)}<main id="publicContent" tabindex="-1">${pageContent(route)}</main>${renderFooter(["home", "about"].includes(route.page))}${renderBackToTop()}`;
+  inquiry.close();
+  const page = route.page === "quote" ? "home" : route.page === "success" ? "contact" : route.page;
+  currentRoute = { ...route, page };
+  if (page !== route.page) window.history.replaceState(null, "", "#" + page);
+  root.innerHTML = `<a class="skip-link" href="#publicContent" data-skip>Skip to content</a>${renderHeader(page)}<main id="publicContent" tabindex="-1">${pageContent(route)}</main>${renderFooter()}${renderBackToTop()}`;
   refreshBackToTop();
   setMenuExpanded(false);
   const main = root.querySelector<HTMLElement>("main");
@@ -87,28 +86,10 @@ function renderRoute(route: PublicRoute): void {
       heading.focus({ preventScroll: true });
     }
   }
-  const inquiryForm = root.querySelector<HTMLFormElement>("#quoteForm");
-  if (inquiryForm) prepareInquiryForm(inquiryForm);
-}
-
-async function prepareInquiryForm(form: HTMLFormElement): Promise<void> {
-  const status = root.querySelector<HTMLElement>("#quoteAvailability");
-  try {
-    const response = await fetch("/api/inquiries/availability", { signal: AbortSignal.timeout(5000) });
-    const result = response.ok ? await response.json() : null;
-    if (result?.available === true && form.isConnected) {
-      bindInquiryForm(form, (reference) => {
-        inquiryReference = reference;
-        navigateTo("success");
-      });
-      form.hidden = false;
-      status?.remove();
-      return;
-    }
-  } catch {
-    // The alternate contact channel is also available when the API cannot be reached.
+  if (route.page === "quote") {
+    const trigger = root.querySelector<HTMLElement>(mobileNav.matches ? "#publicMenu" : ".nav-quote");
+    inquiry.open(route.query, trigger);
   }
-  if (status?.isConnected) status.textContent = "The quote form is unavailable. Please message us on Facebook or email us.";
 }
 
 document.addEventListener("click", (event) => {
@@ -121,6 +102,19 @@ document.addEventListener("click", (event) => {
   const menuButton = event.target.closest<HTMLButtonElement>("#publicMenu");
   if (menuButton) {
     setMenuExpanded(menuButton.getAttribute("aria-expanded") !== "true");
+    return;
+  }
+
+  const modifiedClick = event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+  const inquiryLink = event.target.closest<HTMLAnchorElement>("a[data-inquiry]");
+  if (inquiryLink) {
+    if (modifiedClick) return;
+    event.preventDefault();
+    const trigger = inquiryLink.classList.contains("mobile-quote")
+      ? root.querySelector<HTMLElement>("#publicMenu")
+      : inquiryLink;
+    setMenuExpanded(false);
+    inquiry.open(new URLSearchParams(inquiryLink.hash.split("?")[1]), trigger);
     return;
   }
 
@@ -139,15 +133,11 @@ document.addEventListener("click", (event) => {
   const pageButton = event.target.closest<HTMLElement>("[data-page]");
   if (!pageButton?.dataset.page) return;
   if (pageButton instanceof HTMLAnchorElement) {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (modifiedClick) return;
     event.preventDefault();
   }
-  const params: Record<string, string> = {};
-  const { service, category, projectSector } = pageButton.dataset;
-  if (service) params.service = service;
-  if (category) params.category = category;
-  if (projectSector) params.sector = projectSector;
-  navigateTo(pageButton.dataset.page, params);
+  const { projectSector } = pageButton.dataset;
+  navigateTo(pageButton.dataset.page, projectSector ? { sector: projectSector } : {});
 });
 
 document.addEventListener("keydown", (event) => {

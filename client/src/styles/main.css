@@ -34,7 +34,6 @@
   --rule: #ded7cb;
   --brass: var(--gold);
   --brass-dark: #745d20;
-  --error: #b02828;
   --site-width: 1380px;
   --gutter: clamp(1rem, 4.25vw, 4rem);
   --radius-sm: 6px;
@@ -97,32 +96,6 @@ body { margin: 0; }
 .filter-pills button { min-height: 44px; }
 .faq-layout { display: grid; align-items: start; }
 
-.pub-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.quote-field { display: grid; align-content: start; gap: .4rem; min-inline-size: 0; }
-.quote-field.full { grid-column: 1 / -1; }
-.quote-field label { color: var(--ink); font-size: .875rem; font-weight: 700; }
-.required-mark { color: #dc2626; white-space: nowrap; }
-.quote-field :is(input, select, textarea) { min-width: 0; width: 100%; border: 1px solid #778695; color: var(--ink); font-size: 1rem; line-height: 1.5; }
-.quote-field :is(input, textarea)::placeholder { color: #586674; opacity: 1; }
-.quote-field textarea { resize: vertical; }
-.quote-field small { color: var(--muted-ink); font-size: .8125rem; }
-.quote-field small.contact-hint-active { font-weight: 650; }
-.quote-field [aria-invalid="true"] { border-color: #dc2626; box-shadow: 0 0 0 1px #dc2626; }
-.quote-field-error, .quote-error { color: var(--error); font-size: .875rem; line-height: 1.4; }
-.quote-error:not(:empty) { margin: 0 0 .75rem; }
-.quote-consent { margin: 1.4rem 0 1rem; }
-.disclosure-check { display: flex; align-items: flex-start; gap: .65rem; font-size: .875rem; color: var(--muted-ink); }
-.disclosure-check input { flex: none; width: 1.125rem; height: 1.125rem; accent-color: var(--ink); margin-top: 2px; }
-.disclosure-check input[aria-invalid="true"] { outline: 2px solid #dc2626; outline-offset: 2px; }
-.quote-consent .quote-field-error:not([hidden]) { display: block; margin-top: .4rem; }
-.quote-submit { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
-#quoteProgress { margin: 0; font-size: .875rem; }
-.pub-success { text-align: center; max-width: 650px; margin-inline: auto; }
-.pub-success h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 1rem 0; }
-.success-icon { display: grid; place-items: center; width: 60px; height: 60px; margin-inline: auto; border-radius: 50%; background: #e4efe9; color: #20523b; }
-.success-ref { padding: 1rem; max-inline-size: 26rem; margin: 1.3rem auto; overflow-wrap: anywhere; }
-.success-ref small, .success-ref b { display: block; }
-
 .public-footer { background: var(--ink); color: white; }
 .public-footer .foot-grid { display: grid; gap: 1.65rem; align-items: start; }
 .footer-brand { display: flex; align-items: center; gap: .8rem; }
@@ -131,7 +104,4 @@ body { margin: 0; }
 
 @media (max-width: 900px) {
   :root { --header-clearance: 78px; }
-}
-@media (max-width: 540px) {
-  .pub-form-grid { grid-template-columns: minmax(0, 1fr); }
 }

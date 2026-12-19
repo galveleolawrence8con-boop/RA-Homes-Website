@@ -30,14 +30,11 @@
 .pub-btn, .filter-pills button { transition: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pub-btn, .filter-pills button, .quote-field :is(input, select, textarea) {
+  .pub-btn, .filter-pills button {
     transition: background-color var(--motion-fast), border-color var(--motion-fast),
       color var(--motion-fast), transform var(--motion-fast) var(--motion-out);
   }
   .pub-btn:active:not(:disabled), .filter-pills button:active { transform: translateY(1px); }
-  .quote-field-error:not([hidden]), .quote-submit [role="status"]:not(:empty) {
-    animation: feedback-enter var(--motion-fast) var(--motion-out);
-  }
   .filter-enter { animation: content-enter var(--motion-panel) var(--motion-out); }
   .reveal-enter {
     animation: content-enter var(--motion-reveal) var(--motion-out)
@@ -68,8 +65,8 @@
   }
 
   @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
-    :is(.faq-list details, .quote-specs) { interpolate-size: allow-keywords; }
-    :is(.faq-list details, .quote-specs)::details-content {
+    .faq-list details { interpolate-size: allow-keywords; }
+    .faq-list details::details-content {
       block-size: 0;
       opacity: 0;
       overflow: clip;
@@ -77,17 +74,13 @@
         opacity var(--motion-fast) var(--motion-out),
         content-visibility var(--motion-panel) allow-discrete;
     }
-    :is(.faq-list details, .quote-specs)[open]::details-content { block-size: auto; opacity: 1; }
+    .faq-list details[open]::details-content { block-size: auto; opacity: 1; }
   }
 }
 
 @keyframes content-enter {
   from { opacity: .82; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
-}
-@keyframes feedback-enter {
-  from { opacity: .82; }
-  to { opacity: 1; }
 }
 @keyframes image-settle {
   from { opacity: .88; transform: scale(1.025); }
