@@ -224,7 +224,17 @@
   background: var(--surface);
   border: 1px solid var(--rule);
 }
-.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+.card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: .5rem;
+  width: 100%;
+  padding-top: .85rem;
+  border-top: 1px solid var(--rule);
+}
+.card-actions .pub-btn { padding: .65rem .35rem; }
+.card-actions .icon { display: none; }
 .image-card-copy {
   display: flex;
   flex: 1;
@@ -259,7 +269,7 @@
 .service-entry li::marker { color: var(--brass-dark); }
 
 .restoration-section { background: var(--ink); color: white; }
-.restoration-story, .craft-inner {
+.restoration-story {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: start;
@@ -268,8 +278,8 @@
 }
 #publicApp .restoration-story p { color: #e1e7ee; margin-block: .8rem; max-width: 42ch; }
 .restoration-story .pub-btn { color: #f1d381; }
-.restoration-story dl, .workshop-timeline { margin: 0; }
-.restoration-story dl > div, .workshop-timeline > div {
+.restoration-story dl { margin: 0; }
+.restoration-story dl > div {
   display: grid;
   gap: .35rem 1rem;
   grid-template-columns: minmax(4.2rem, .3fr) minmax(0, 1fr);
@@ -301,7 +311,7 @@
 .market-index article { border-block: 1px solid var(--rule); padding-block: .65rem 1rem; }
 .market-index a { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: .5rem; }
 
-.material-study, .about-editorial {
+.material-study {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(1.5rem, 6vw, 6rem);
@@ -325,7 +335,7 @@
 }
 .showroom-detail > .card-photo { grid-area: photo; border-radius: var(--radius-media); overflow: clip; }
 .detail-lead { grid-area: lead; }
-.detail-description, .about-lead p, .craft-inner p { margin-block: .9rem; max-width: 55ch; }
+.detail-description { margin-block: .9rem; max-width: 55ch; }
 .detail-description { margin-bottom: 0; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.5rem; }
 .detail-scope { grid-area: scope; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
@@ -333,9 +343,39 @@
 .detail-scope ul { list-style: disc; margin: .75rem 0 0; padding-inline-start: 1.2rem; }
 .detail-scope li + li { margin-top: .35rem; }
 .detail-scope li::marker { color: var(--brass-dark); }
-.workshop-timeline dt { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.7rem); line-height: 1; }
-.workshop-timeline dd { align-self: center; }
+.about-editorial, .craft-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.35rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+.about-lead p, .craft-inner p, .about-values p { margin-block: .85rem; max-width: 57ch; }
+.about-editorial .card-photo, .craft-inner .card-photo { border-radius: var(--radius-media); overflow: clip; }
+.about-history { border-top: 1px solid var(--rule); padding-block: clamp(1.4rem, 3vw, 2.75rem) clamp(2rem, 4vw, 3.5rem); }
+.workshop-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.85rem, 3vw, 2.5rem);
+  margin: 1.2rem 0 0;
+}
+.workshop-timeline > div { border-top: 1px solid var(--brand-dark-gold); padding-top: .8rem; }
+.workshop-timeline dt { font-family: var(--display); font-size: clamp(1.45rem, 2.6vw, 2.3rem); line-height: 1.1; }
+.workshop-timeline dd { margin: .4rem 0 0; max-width: 35ch; color: var(--muted-ink); }
 .craft-band { background: #ede6d9; }
+.craft-inner { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); }
+.craft-checks { margin: 1rem 0 0; }
+.craft-checks > div {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, .28fr) minmax(0, 1fr);
+  gap: .4rem 1rem;
+  border-top: 1px solid #d0c5b2;
+  padding-block: .75rem;
+}
+.craft-checks dt { font-weight: 700; }
+.craft-checks dd { margin: 0; color: var(--muted-ink); }
+.about-values { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; }
+.about-values p { margin-bottom: 0; }
 
 #publicApp :is(.hero-copy, .restoration-story, .material-copy, .detail-lead, .about-lead, .craft-inner, .faq-list) p { font-family: var(--reading); }
 
@@ -354,6 +394,7 @@
 }
 @media (max-width: 540px) {
   .showroom-services { grid-template-columns: minmax(0, 1fr); }
+  .workshop-timeline, .craft-checks > div { grid-template-columns: minmax(0, 1fr); }
 }
 
 .back-to-top {

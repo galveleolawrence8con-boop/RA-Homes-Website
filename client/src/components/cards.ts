@@ -13,7 +13,7 @@ export function renderServiceCards(heading: "h2" | "h3" = "h3"): string {
         <ul>${service.items.slice(0, 2).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
       </div>
       <div class="card-actions">
-        ${renderInquiryLink("Inquire About This Service", { service: service.title })}
+        ${renderInquiryLink("Inquire", { service: service.title }, "primary")}
         <a class="pub-btn tertiary" href="#services/${index}" data-page="services/${index}" aria-labelledby="service-details-${index} service-${index}" id="service-details-${index}">View details</a>
       </div>
     </div>
@@ -28,7 +28,7 @@ export function renderCatalogCards(heading: "h2" | "h3" = "h3"): string {
         <p>${escapeHtml(category.items.slice(0, 3).join(" · "))}</p>
       </div>
       <div class="card-actions">
-        ${renderInquiryLink("Inquire About This Item", { category: category.title })}
+        ${renderInquiryLink("Inquire", { category: category.title }, "primary")}
         <a class="pub-btn tertiary" href="#catalog/${index}" data-page="catalog/${index}" aria-labelledby="catalog-details-${index} catalog-${index}" id="catalog-details-${index}">View details</a>
       </div>
     </div>
