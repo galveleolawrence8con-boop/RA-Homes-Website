@@ -75,7 +75,7 @@ function pageContent(route: PublicRoute): string {
 function renderRoute(route: PublicRoute): void {
   const focusPage = currentRoute !== undefined;
   currentRoute = route;
-  root.innerHTML = `<a class="skip-link" href="#publicContent" data-skip>Skip to content</a>${renderHeader(route.page)}<main id="publicContent" tabindex="-1">${pageContent(route)}</main>${renderFooter(["home", "about", "faq"].includes(route.page))}${renderBackToTop()}`;
+  root.innerHTML = `<a class="skip-link" href="#publicContent" data-skip>Skip to content</a>${renderHeader(route.page)}<main id="publicContent" tabindex="-1">${pageContent(route)}</main>${renderFooter(["home", "about"].includes(route.page))}${renderBackToTop()}`;
   refreshBackToTop();
   setMenuExpanded(false);
   const main = root.querySelector<HTMLElement>("main");

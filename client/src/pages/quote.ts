@@ -45,8 +45,9 @@ export function renderQuote(selectedService = "", selectedCategory = ""): string
 
   return `<section class="pub-wrap pub-section quote-layout">
     <h1 class="content-title">Request a quote</h1>
-    <div class="quote-direct">${renderFacebookLink()}${renderEmailLink()}</div>
-    <div id="quoteAvailability" role="status">Checking form availability&hellip;</div><form id="quoteForm" class="quote-form" hidden novalidate>
+    <div class="quote-columns">
+    <aside class="quote-direct" aria-label="Contact RA Home">${renderFacebookLink()}${renderEmailLink()}</aside>
+    <div class="quote-main"><div id="quoteAvailability" role="status">Checking form availability&hellip;</div><form id="quoteForm" class="quote-form" hidden novalidate>
     <fieldset class="quote-group"><legend>Service</legend>
       ${field("service", "What can we help with?", '<select><option value="">Select a service</option>' + serviceOptions + '</select>', { required: true })}
     </fieldset>
@@ -82,5 +83,5 @@ export function renderQuote(selectedService = "", selectedCategory = ""): string
     </div>
     <div id="quoteError" role="alert" class="quote-error" aria-live="polite"></div>
     <div class="quote-submit"><button type="submit" class="pub-btn primary">Send inquiry</button><p id="quoteProgress" role="status"></p></div>
-  </form></section>`;
+  </form></div></div></section>`;
 }

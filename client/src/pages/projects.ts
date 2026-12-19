@@ -15,16 +15,14 @@ export function renderProjects(filter: string): string {
     </article>`,
   ).join("");
 
-  return `<section class="pub-wrap pub-section project-layout">
-    <div class="project-selector">
+  return `<section class="pub-wrap pub-section listing-section">
+    <div class="pub-section-title editorial-title">
       <h1 class="content-title">Project types</h1>
-      <div class="filter-pills project-filters" role="group" aria-label="Filter project types">${filters}</div>
       ${renderFacebookLink()}
     </div>
-    <div class="project-results">
-      <div class="project-types">${cards}</div>
-      <p class="sr-only" id="projectFilterStatus" role="status"></p>
-    </div>
+    <div class="filter-pills project-filters" role="group" aria-label="Filter project types">${filters}</div>
+    <div class="project-types">${cards}</div>
+    <p class="sr-only" id="projectFilterStatus" role="status"></p>
   </section>`;
 }
 

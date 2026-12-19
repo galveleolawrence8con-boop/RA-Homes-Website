@@ -1,4 +1,5 @@
 import { icon } from "../components/icons.js";
+import { renderFacebookLink } from "../components/contact-links.js";
 
 const questions = [
   [
@@ -28,15 +29,13 @@ const questions = [
 ] as const;
 
 export function renderFaq(): string {
-  const groups = [
-    { title: "Quotes and timelines", entries: questions.slice(0, 4) },
-    { title: "Workmanship and coverage", entries: questions.slice(4) },
-  ];
-  return `<div class="pub-wrap pub-section faq-groups">
+  return `<section class="pub-wrap pub-section listing-section">
     <h1 class="content-title">Frequently asked questions</h1>
-    ${groups.map(({ title, entries }) => `<section class="faq-layout"><h2>${title}</h2>
-      <div class="faq-list">${entries.map(([question, answer]) =>
+    <div class="faq-layout">
+      <div class="faq-list">${questions.map(([question, answer]) =>
         `<details><summary><span>${question}</span><span class="faq-toggle">${icon("plus")}</span></summary><p>${answer}</p></details>`,
-      ).join("")}</div></section>`).join("")}
-  </div>`;
+      ).join("")}</div>
+      <aside class="faq-contact"><h2>Have another question?</h2>${renderFacebookLink()}</aside>
+    </div>
+  </section>`;
 }

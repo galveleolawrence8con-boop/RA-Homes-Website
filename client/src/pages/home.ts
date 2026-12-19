@@ -29,8 +29,21 @@ export function renderHome(): string {
     <span>Established in 2016</span><span>San Mateo, Rizal</span><a href="#about" data-page="about">Meet RA Home ${icon("arrow")}</a>
   </div></div>
   <section class="pub-wrap pub-section home-services">
-    <div class="pub-section-title editorial-title"><h2>What we work on</h2></div>
+    <div class="pub-section-title editorial-title"><h2>Our services</h2></div>
     <div class="showroom-services">${renderServiceCards()}</div>
+  </section>
+  <section class="process-section"><div class="pub-wrap process-inner">
+    <div class="pub-section-title"><h2>From inquiry to delivery</h2>
+      <a class="pub-btn tertiary" href="#quote" data-page="quote">Request a quote ${icon("arrow")}</a>
+    </div>
+    <ol class="process-steps">${processSteps.map(([title, description]) => `<li><div><h3>${title}</h3><p>${description}</p></div></li>`).join("")}</ol>
+  </div></section>
+  <section class="pub-wrap pub-section">
+    <div class="pub-section-title editorial-title">
+      <h2>Textiles for homes and businesses</h2>
+      <a class="pub-btn tertiary" href="#catalog" data-page="catalog">Explore the catalog ${icon("arrow")}</a>
+    </div>
+    <div class="textile-index">${renderCatalogCards()}</div>
   </section>
   <section class="restoration-section"><div class="pub-wrap restoration-story">
     <div><h2>A second life for a worn sectional</h2><p>A peeling black sectional was reupholstered in a warm neutral, suede-like fabric.</p>
@@ -38,19 +51,8 @@ export function renderHome(): string {
     </div>
     <dl><div><dt>Before</dt><dd>Worn and peeling black upholstery</dd></div><div><dt>After</dt><dd>Warm neutral upholstery with a soft finish</dd></div></dl>
   </div></section>
-  <section class="pub-wrap pub-section process-section">
-    <div class="pub-section-title editorial-title"><h2>From inquiry to delivery</h2></div>
-    <ol class="process-steps">${processSteps.map(([title, description]) => `<li><h3>${title}</h3><p>${description}</p></li>`).join("")}</ol>
-  </section>
-  <section class="pub-wrap pub-section no-top">
+  <section class="pub-wrap pub-section">
     <div class="pub-section-title editorial-title"><h2>Spaces we work in</h2></div>
     <div class="market-index">${projectSectors.map(({ name, description }) => `<article><a href="#projects?${new URLSearchParams({ sector: name })}" data-page="projects" data-project-sector="${name}"><h3>${name}</h3>${icon("arrow")}</a><p>${description}</p></article>`).join("")}</div>
-  </section>
-  <section class="pub-wrap pub-section no-top">
-    <div class="pub-section-title editorial-title">
-      <h2>Textiles for homes and businesses</h2>
-      <a class="pub-btn tertiary" href="#catalog" data-page="catalog">Explore the catalog ${icon("arrow")}</a>
-    </div>
-    <div class="textile-index">${renderCatalogCards()}</div>
   </section>`;
 }

@@ -95,9 +95,6 @@ body { margin: 0; }
 .hero-buttons { display: flex; flex-wrap: wrap; }
 .filter-pills { display: flex; flex-wrap: wrap; }
 .filter-pills button { min-height: 44px; }
-.project-types { border-block-start: 1px solid var(--rule); }
-.project-type { border-block-end: 1px solid var(--rule); padding: clamp(1.15rem, 3vw, 2rem) 0; }
-.project-type p { margin-top: .5rem; }
 .faq-layout { display: grid; align-items: start; }
 
 .pub-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

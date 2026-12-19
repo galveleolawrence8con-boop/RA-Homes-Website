@@ -8,7 +8,7 @@ export function renderServiceCards(heading: "h2" | "h3" = "h3"): string {
     <a href="#services/${index}" data-page="services/${index}" aria-labelledby="service-${index}">
       <div><${heading} id="service-${index}">${escapeHtml(service.displayTitle)}</${heading}>
         <p>${escapeHtml(service.description)}</p>
-        <ul>${service.items.slice(0, index === 0 ? 4 : 2).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+        <ul>${service.items.slice(0, 2).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
       </div><span class="card-arrow">${icon("arrow")}</span>
     </a>
   </article>`).join("");
