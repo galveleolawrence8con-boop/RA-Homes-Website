@@ -1,9 +1,10 @@
-import { renderMaterialStudy, renderServiceCards } from "../components/cards.js";
+import { renderCatalogCards, renderServiceCards } from "../components/cards.js";
+import { renderFacebookLink } from "../components/contact-links.js";
 import { projectSectors } from "../data/business.js";
 import { icon } from "../components/icons.js";
 
 const processSteps = [
-  ["Consultation", "Tell us about the piece, space or textile order."],
+  ["Consultation", "Message us about the piece, space or textile order."],
   ["Assessment and quote", "Share measurements and photos so we can assess the work."],
   ["Confirmation", "Review the quotation and confirm arrangements."],
   ["Work begins", "We upholster, restore or fabricate to the agreed scope."],
@@ -13,10 +14,10 @@ const processSteps = [
 export function renderHome(): string {
   return `<section class="showroom-hero" aria-labelledby="home-heading">
     <div class="hero-copy">
-      <h1 id="home-heading">Upholstery and<br>furniture restoration</h1>
-      <p>Renew a piece you love or commission furniture and textiles for your space.</p>
+      <h1 id="home-heading">Make every space<br><span>feel like home.</span></h1>
+      <p>Upholstery, furniture restoration and made-to-order textiles for homes and businesses.</p>
       <div class="hero-buttons">
-        <a class="pub-btn primary" href="#quote" data-page="quote">Request a quote ${icon("arrow")}</a>
+        ${renderFacebookLink()}
         <a class="pub-btn light-outline" href="#services" data-page="services">Explore services ${icon("arrow")}</a>
       </div>
     </div>
@@ -45,8 +46,11 @@ export function renderHome(): string {
     <div class="pub-section-title editorial-title"><h2>Spaces we work in</h2></div>
     <div class="market-index">${projectSectors.map(({ name, description }) => `<article><a href="#projects?${new URLSearchParams({ sector: name })}" data-page="projects" data-project-sector="${name}"><h3>${name}</h3>${icon("arrow")}</a><p>${description}</p></article>`).join("")}</div>
   </section>
-  <div class="pub-wrap pub-section no-top">
-    ${renderMaterialStudy()}
-    <a class="pub-btn tertiary material-link" href="#catalog" data-page="catalog">Explore the textile catalog ${icon("arrow")}</a>
-  </div>`;
+  <section class="pub-wrap pub-section no-top">
+    <div class="pub-section-title editorial-title">
+      <h2>Textiles for homes and businesses</h2>
+      <a class="pub-btn tertiary" href="#catalog" data-page="catalog">Explore the catalog ${icon("arrow")}</a>
+    </div>
+    <div class="textile-index">${renderCatalogCards()}</div>
+  </section>`;
 }

@@ -1,6 +1,7 @@
 import "./styles/main.css";
 import "./styles/motion.css";
 import "./styles/editorial.css";
+import { bindBackToTop, renderBackToTop } from "./components/back-to-top.js";
 import { renderHeader } from "./components/header.js";
 import { projectSectors } from "./data/business.js";
 import { renderFooter } from "./components/footer.js";
@@ -20,6 +21,7 @@ import { navigateTo, startRouter, type PublicRoute } from "./router.js";
 const rootElement = document.querySelector<HTMLElement>("#publicApp");
 if (!rootElement) throw new Error("The RA Home page root element is missing.");
 const root: HTMLElement = rootElement;
+const refreshBackToTop = bindBackToTop(root);
 
 let currentRoute: PublicRoute | undefined;
 let galleryFilter = "All";
@@ -73,7 +75,8 @@ function pageContent(route: PublicRoute): string {
 function renderRoute(route: PublicRoute): void {
   const focusPage = currentRoute !== undefined;
   currentRoute = route;
-  root.innerHTML = `<a class="skip-link" href="#publicContent" data-skip>Skip to content</a>${renderHeader(route.page)}<main id="publicContent" tabindex="-1">${pageContent(route)}</main>${renderFooter(route.page !== "quote" && route.page !== "success")}`;
+  root.innerHTML = `<a class="skip-link" href="#publicContent" data-skip>Skip to content</a>${renderHeader(route.page)}<main id="publicContent" tabindex="-1">${pageContent(route)}</main>${renderFooter(["home", "about", "faq"].includes(route.page))}${renderBackToTop()}`;
+  refreshBackToTop();
   setMenuExpanded(false);
   const main = root.querySelector<HTMLElement>("main");
   if (main) {
@@ -105,7 +108,7 @@ async function prepareInquiryForm(form: HTMLFormElement): Promise<void> {
   } catch {
     // The alternate contact channel is also available when the API cannot be reached.
   }
-  if (status?.isConnected) status.textContent = "The quote form is unavailable. Please email us or message us on Facebook.";
+  if (status?.isConnected) status.textContent = "The quote form is unavailable. Please message us on Facebook or email us.";
 }
 
 document.addEventListener("click", (event) => {

@@ -5,7 +5,7 @@
 - The homepage uses the supplied seating photo. The materials section identifies the decorative brand textures as illustrative. See [showroom photo requirements](showroom-redesign.md) for original service, product, workshop and project photography.
 - Supply original matched photographs and written publication approval before adding the before-and-after visual comparison. The Projects page describes the types of work RA Home takes on.
 - Confirm the workshop address, map pin, Facebook page and ownership, service areas, company history, catalog offerings and service terms before publication. The current details come from the supplied material. Facebook page ownership still needs confirmation.
-- The public contact channels are the business email and Facebook. The company materials include a business number and the owner directed us to keep it off the site.
+- Facebook is the primary direct inquiry channel. The buttons link to the supplied Facebook page. The business email and formal quotation form provide alternatives. The company materials include a business number and the owner directed us to keep it off the site.
 - Confirm separate consent, storage, and retention terms before offering photo uploads. Customers can share project photos directly through approved contact channels.
 - Approve the inquiry consent wording and public privacy notice, including who receives inquiries, permitted uses, retention and a contact for privacy requests.
 

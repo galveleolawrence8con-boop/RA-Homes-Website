@@ -1,5 +1,5 @@
 import { escapeHtml } from "../components/html.js";
-import { renderContactLinks } from "../components/contact-links.js";
+import { renderEmailLink, renderFacebookLink } from "../components/contact-links.js";
 import { catalogCategories } from "../data/catalog.js";
 import { permittedContactMethods, permittedCustomerTypes, permittedServices, textLimits, type InquiryField } from "../../../shared/inquiry.js";
 
@@ -35,14 +35,18 @@ export function renderQuote(selectedService = "", selectedCategory = ""): string
   const customerOptions = permittedCustomerTypes
     .map((customerType) => `<option value="${escapeHtml(customerType)}">${escapeHtml(customerType)}</option>`)
     .join("");
-  const contactOptions = permittedContactMethods
+  const contactOptions = ["facebook", ...permittedContactMethods.filter((method) => method !== "facebook")] as const;
+  const contactChoices = contactOptions
     .map((method) => `<option value="${method}">${contactLabels[method]}</option>`)
     .join("");
   const category = selectedService === "Textile products"
     ? catalogCategories.find((entry) => entry.title === selectedCategory)
     : undefined;
 
-  return `<div class="pub-wrap pub-section quote-layout"><div class="quote-main"><h1 class="content-title">Request a quote</h1><div id="quoteAvailability" role="status">Checking form availability&hellip;</div><form id="quoteForm" class="quote-form" hidden novalidate>
+  return `<section class="pub-wrap pub-section quote-layout">
+    <h1 class="content-title">Request a quote</h1>
+    <div class="quote-direct">${renderFacebookLink()}${renderEmailLink()}</div>
+    <div id="quoteAvailability" role="status">Checking form availability&hellip;</div><form id="quoteForm" class="quote-form" hidden novalidate>
     <fieldset class="quote-group"><legend>Service</legend>
       ${field("service", "What can we help with?", '<select><option value="">Select a service</option>' + serviceOptions + '</select>', { required: true })}
     </fieldset>
@@ -64,7 +68,7 @@ export function renderQuote(selectedService = "", selectedCategory = ""): string
     <div class="pub-form-grid">
       ${field("customer", "Full name", '<input placeholder="Your name" autocomplete="name">', { required: true })}
       ${field("company", "Company / organization", '<input autocomplete="organization">')}
-      ${field("contactMethod", "Preferred contact method", '<select><option value="">Select a contact method</option>' + contactOptions + '</select>', { required: true, full: true })}
+      ${field("contactMethod", "Preferred contact method", '<select><option value="">Select a contact method</option>' + contactChoices + '</select>', { required: true, full: true })}
       ${field("email", "Email", '<input type="email" placeholder="you@example.com" autocomplete="email">')}
       ${field("phone", "Mobile number", '<input type="tel" placeholder="0917 123 4567" autocomplete="tel">')}
       ${field("facebookContact", "Facebook profile URL / Messenger name", '<input autocomplete="off">', { full: true, hint: "Using a display name? Add your email or mobile number so we can identify you." })}
@@ -78,5 +82,5 @@ export function renderQuote(selectedService = "", selectedCategory = ""): string
     </div>
     <div id="quoteError" role="alert" class="quote-error" aria-live="polite"></div>
     <div class="quote-submit"><button type="submit" class="pub-btn primary">Send inquiry</button><p id="quoteProgress" role="status"></p></div>
-  </form></div><aside class="quote-aside"><div><h2>Prefer to get in touch directly?</h2>${renderContactLinks()}</div></aside></div>`;
+  </form></section>`;
 }

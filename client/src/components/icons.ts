@@ -1,10 +1,11 @@
-type IconName = "menu" | "box" | "check" | "arrow" | "external" | "plus" | "pin" | "close" | "mail" | "message";
+type IconName = "menu" | "box" | "check" | "arrow" | "external" | "plus" | "pin" | "close" | "mail" | "facebook" | "up";
 
 const paths: Record<IconName, string> = {
   menu: "<path d=\"M3 6h18M3 12h18M3 18h18\" />",
   mail: "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m4 7 8 6 8-6\"/>",
-  message: "<path d=\"M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.3-4.3A8 8 0 1 1 20 11.5Z\"/><path d=\"M8.5 12h7\"/>",
+  facebook: '<path fill="currentColor" stroke="none" d="M14 21v-8h2.8l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.2v2H8v3h2.6v8z"/>',
   arrow: "<path d=\"M4 12h15m-6-6 6 6-6 6\" />",
+  up: '<path d="M12 19V5m-6 6 6-6 6 6"/>',
   external: "<path d=\"M7 17 17 7M7 7h10v10\" />",
   plus: "<path d=\"M12 5v14M5 12h14\" />",
   pin: "<path d=\"M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z\" /><circle cx=\"12\" cy=\"10\" r=\"2.5\" />",

@@ -98,7 +98,7 @@ body { margin: 0; }
 .project-types { border-block-start: 1px solid var(--rule); }
 .project-type { border-block-end: 1px solid var(--rule); padding: clamp(1.15rem, 3vw, 2rem) 0; }
 .project-type p { margin-top: .5rem; }
-.faq-layout, .quote-layout { display: grid; align-items: start; }
+.faq-layout { display: grid; align-items: start; }
 
 .pub-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .quote-field { display: grid; align-content: start; gap: .4rem; min-inline-size: 0; }
@@ -120,9 +120,6 @@ body { margin: 0; }
 .quote-consent .quote-field-error:not([hidden]) { display: block; margin-top: .4rem; }
 .quote-submit { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
 #quoteProgress { margin: 0; font-size: .875rem; }
-.quote-aside { color: white; }
-#publicApp .quote-aside p { color: #e1e7ee; }
-
 .pub-success { text-align: center; max-width: 650px; margin-inline: auto; }
 .pub-success h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 1rem 0; }
 .success-icon { display: grid; place-items: center; width: 60px; height: 60px; margin-inline: auto; border-radius: 50%; background: #e4efe9; color: #20523b; }

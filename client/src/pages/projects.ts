@@ -1,4 +1,5 @@
 import { escapeHtml } from "../components/html.js";
+import { renderFacebookLink } from "../components/contact-links.js";
 import { icon } from "../components/icons.js";
 import { projectSectors } from "../data/business.js";
 import { services } from "../data/services.js";
@@ -18,6 +19,7 @@ export function renderProjects(filter: string): string {
     <div class="project-selector">
       <h1 class="content-title">Project types</h1>
       <div class="filter-pills project-filters" role="group" aria-label="Filter project types">${filters}</div>
+      ${renderFacebookLink()}
     </div>
     <div class="project-results">
       <div class="project-types">${cards}</div>
