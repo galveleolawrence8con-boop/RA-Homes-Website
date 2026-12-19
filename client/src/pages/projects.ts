@@ -12,11 +12,16 @@ export function renderProjects(filter: string): string {
     </article>`,
   ).join("");
 
-  return `${renderPageHeading("Projects", "Upholstery and restoration for homes, hospitality and commercial spaces.")}<section class="pub-wrap pub-section">
-    <div class="filter-pills project-filters" role="group" aria-label="Filter project types">${filters}</div>
-    <div class="project-types">${cards}</div>
-    <p class="sr-only" id="projectFilterStatus" role="status"></p>
-    <div class="pub-cta"><button class="pub-btn primary" data-page="quote">Discuss your project</button></div>
+  return `${renderPageHeading("Projects", "Explore the kinds of spaces RA Home works on.")}<section class="pub-wrap pub-section project-layout">
+    <div class="project-selector">
+      <h2>Project types</h2>
+      <div class="filter-pills project-filters" role="group" aria-label="Filter project types">${filters}</div>
+    </div>
+    <div class="project-results">
+      <div class="project-types">${cards}</div>
+      <p class="sr-only" id="projectFilterStatus" role="status"></p>
+      <a class="pub-btn tertiary" href="#quote" data-page="quote">Discuss your project</a>
+    </div>
   </section>`;
 }
 

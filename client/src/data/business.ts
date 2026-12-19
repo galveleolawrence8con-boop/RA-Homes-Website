@@ -6,6 +6,7 @@ export const business = {
   serviceAreas:
     "Rizal, Metro Manila and nearby Luzon areas, with nationwide availability for large commercial projects.",
   facebookUrl: "https://www.facebook.com/RAhomeaccents/",
+  email: "rahomeaccentandupholstery@yahoo.com",
   mapUrl:
     "https://www.google.com/maps/search/?api=1&query=Lot+18+Crystal+Homes+Abuab+Road+Guitnang+Bayan+2+San+Mateo+Rizal",
   logoUrl: "/images/brand/ra-home-logo.png",

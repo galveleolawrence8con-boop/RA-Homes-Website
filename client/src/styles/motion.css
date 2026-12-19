@@ -6,45 +6,7 @@
   --motion-hero: 620ms;
   --motion-stagger: 65ms;
   --motion-out: cubic-bezier(.2, .65, .25, 1);
-  --section-space: clamp(2.5rem, 5vw, 4.75rem);
 }
-
-.pub-section { padding-block: var(--section-space); }
-.pub-section.no-top { padding-block-start: 0; }
-.project-types { border-block-start: 1px solid #dcd8ce; }
-.project-type {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
-  gap: 1rem 2rem;
-  align-items: baseline;
-  border-block-end: 1px solid #dcd8ce;
-  padding-block: clamp(1.25rem, 3vw, 2.25rem);
-}
-.project-type[hidden] { display: none; }
-#publicApp .project-type h2 { font-size: clamp(1.25rem, 2vw, 1.75rem); margin: 0; }
-.project-type p { margin: 0; }
-.project-types + .sr-only + .pub-cta { padding: 0; border: 0; background: none; }
-.quote-submit { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
-#quoteProgress { margin: 0; font-size: .875rem; }
-main h1[tabindex="-1"]:focus { outline: none; }
-
-@media (max-width: 600px) {
-  .project-type { grid-template-columns: minmax(0, 1fr); row-gap: .4rem; }
-}
-
-/* Keep selection legible even when motion is disabled. */
-.pub-navlinks button { position: relative; }
-.pub-navlinks button.selected { box-shadow: none; }
-.pub-navlinks button::after {
-  position: absolute;
-  content: "";
-  inset: auto 0 3px;
-  height: 2px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.pub-navlinks button:is(.selected, :hover, :focus-visible)::after { transform: scaleX(1); }
 
 @media (max-width: 900px) {
   .pub-navlinks,
@@ -63,7 +25,6 @@ main h1[tabindex="-1"]:focus { outline: none; }
   }
   .pub-navlinks { visibility: hidden; opacity: 0; pointer-events: none; }
   .pub-navlinks.expanded { visibility: visible; opacity: 1; pointer-events: auto; }
-  .pub-navlinks button::after { right: auto; width: 2.5rem; }
 }
 
 .pub-btn, .filter-pills button { transition: none; }
@@ -74,7 +35,6 @@ main h1[tabindex="-1"]:focus { outline: none; }
       color var(--motion-fast), transform var(--motion-fast) var(--motion-out);
   }
   .pub-btn:active:not(:disabled), .filter-pills button:active { transform: translateY(1px); }
-  .pub-navlinks button::after { transition: transform var(--motion-fast) var(--motion-out); }
   .quote-field-error:not([hidden]), .quote-submit [role="status"]:not(:empty) {
     animation: feedback-enter var(--motion-fast) var(--motion-out);
   }

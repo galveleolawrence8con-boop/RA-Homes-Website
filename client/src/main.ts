@@ -103,7 +103,7 @@ async function prepareInquiryForm(form: HTMLFormElement): Promise<void> {
   } catch {
     // The alternate contact channel is also available when the API cannot be reached.
   }
-  if (status?.isConnected) status.textContent = "The quote form is unavailable. Please message us on Facebook.";
+  if (status?.isConnected) status.textContent = "The quote form is unavailable. Please email us or message us on Facebook.";
 }
 
 document.addEventListener("click", (event) => {

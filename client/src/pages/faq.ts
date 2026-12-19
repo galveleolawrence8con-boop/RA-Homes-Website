@@ -29,5 +29,14 @@ const questions = [
 ] as const;
 
 export function renderFaq(): string {
-  return `${renderPageHeading("Frequently asked questions")}<section class="pub-wrap pub-section faq-layout"><div class="faq-list">${questions.map(([question, answer]) => `<details><summary><span>${question}</span><span class="faq-toggle">${icon("plus")}</span></summary><p>${answer}</p></details>`).join("")}</div><aside class="faq-side"><h2>Have a project in mind?</h2><button class="pub-btn secondary" data-page="quote">Request a quote</button></aside></section>`;
+  const groups = [
+    { title: "Quotes and timelines", entries: questions.slice(0, 4) },
+    { title: "Workmanship and coverage", entries: questions.slice(4) },
+  ];
+  return `${renderPageHeading("Frequently asked questions")}<div class="pub-wrap pub-section faq-groups">
+    ${groups.map(({ title, entries }) => `<section class="faq-layout"><h2>${title}</h2>
+      <div class="faq-list">${entries.map(([question, answer]) =>
+        `<details><summary><span>${question}</span><span class="faq-toggle">${icon("plus")}</span></summary><p>${answer}</p></details>`,
+      ).join("")}</div></section>`).join("")}
+  </div>`;
 }

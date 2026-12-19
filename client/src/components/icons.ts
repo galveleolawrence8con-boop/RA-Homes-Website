@@ -1,7 +1,9 @@
-type IconName = "menu" | "box" | "check" | "arrow" | "external" | "plus" | "pin" | "close";
+type IconName = "menu" | "box" | "check" | "arrow" | "external" | "plus" | "pin" | "close" | "mail" | "message";
 
 const paths: Record<IconName, string> = {
   menu: "<path d=\"M3 6h18M3 12h18M3 18h18\" />",
+  mail: "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m4 7 8 6 8-6\"/>",
+  message: "<path d=\"M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.3-4.3A8 8 0 1 1 20 11.5Z\"/><path d=\"M8.5 12h7\"/>",
   arrow: "<path d=\"M4 12h15m-6-6 6 6-6 6\" />",
   external: "<path d=\"M7 17 17 7M7 7h10v10\" />",
   plus: "<path d=\"M12 5v14M5 12h14\" />",

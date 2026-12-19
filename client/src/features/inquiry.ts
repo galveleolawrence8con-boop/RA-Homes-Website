@@ -50,9 +50,13 @@ export function bindInquiryForm(form: HTMLFormElement, onSuccess: (reference: st
     }
     const facebook = form.elements.namedItem("facebookContact");
     const hint = document.getElementById("quote-facebookContact-hint");
-    if (facebook instanceof HTMLInputElement && hint) {
-      hint.classList.toggle("contact-hint-active",
-        facebook.required && isMessengerDisplayName(facebook.value.trim()));
+    if (facebook instanceof HTMLInputElement) {
+      const wrapper = facebook.closest<HTMLElement>(".quote-field");
+      if (wrapper) wrapper.hidden = !facebook.required && facebook.value.trim() === "";
+      if (hint) {
+        hint.classList.toggle("contact-hint-active",
+          facebook.required && isMessengerDisplayName(facebook.value.trim()));
+      }
     }
     if (attempted) {
       const result = validateInquiry(draft);

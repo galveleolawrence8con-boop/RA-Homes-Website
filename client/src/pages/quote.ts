@@ -1,6 +1,6 @@
 import { renderPageHeading } from "../components/headings.js";
 import { escapeHtml } from "../components/html.js";
-import { business } from "../data/business.js";
+import { renderContactLinks } from "../components/contact-links.js";
 import { permittedContactMethods, permittedCustomerTypes, permittedServices, textLimits, type InquiryField } from "../../../shared/inquiry.js";
 
 const contactLabels = {
@@ -57,7 +57,7 @@ export function renderQuote(selectedService = ""): string {
       ${field("contactMethod", "Preferred contact method", '<select><option value="">Select a contact method</option>' + contactOptions + '</select>', { required: true, full: true })}
       ${field("email", "Email", '<input type="email" placeholder="you@example.com" autocomplete="email">')}
       ${field("phone", "Mobile number", '<input type="tel" placeholder="0917 123 4567" autocomplete="tel">')}
-      ${field("facebookContact", "Facebook profile URL / Messenger name", '<input autocomplete="off">', { full: true, hint: "If you prefer Messenger and enter a display name, include an email or mobile number as well." })}
+      ${field("facebookContact", "Facebook profile URL / Messenger name", '<input autocomplete="off">', { full: true, hint: "Using a display name? Add your email or mobile number so we can identify you." })}
       ${field("segment", "Customer type", '<select><option value="">Select customer type</option>' + customerOptions + '</select>', { required: true, full: true })}
     </div>
     </fieldset>
@@ -67,6 +67,6 @@ export function renderQuote(selectedService = ""): string {
       <span id="quote-privacyConsent-error" class="quote-field-error" hidden></span>
     </div>
     <div id="quoteError" role="alert" class="quote-error" aria-live="polite"></div>
-    <div class="quote-submit"><button type="submit" class="pub-btn primary">Submit inquiry</button><p id="quoteProgress" role="status"></p></div>
-  </form></div><aside class="quote-aside"><div><h2>Get in touch</h2><p>Have photos or questions about your project? Send them on Facebook.</p><a class="pub-btn light-outline" href="${business.facebookUrl}" target="_blank" rel="noopener noreferrer">Message on Facebook</a></div></aside></div>`;
+    <div class="quote-submit"><button type="submit" class="pub-btn primary">Send inquiry</button><p id="quoteProgress" role="status"></p></div>
+  </form></div><aside class="quote-aside"><div><h2>Prefer to get in touch directly?</h2>${renderContactLinks()}</div></aside></div>`;
 }
