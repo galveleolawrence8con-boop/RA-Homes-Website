@@ -1,9 +1,12 @@
+import type { CardPhoto } from "../components/card-photo.js";
+
 export interface ServiceDefinition {
   title: string;
   displayTitle: string;
   description: string;
   items: readonly string[];
   quoteHint: string;
+  photo: CardPhoto;
 }
 
 export const services: readonly ServiceDefinition[] = [
@@ -19,6 +22,7 @@ export const services: readonly ServiceDefinition[] = [
       "Frame repair and reinforcement",
     ],
     quoteHint: "Tell us which pieces need recovering and whether the cushioning or frame needs attention.",
+    photo: { src: "/images/client/upholstered-seat.webp", alt: "Gray upholstered seat with a timber edge and black metal base", caption: "Upholstered seat" },
   },
   {
     title: "Furniture restoration",
@@ -32,6 +36,7 @@ export const services: readonly ServiceDefinition[] = [
       "Refurbishment",
     ],
     quoteHint: "Describe the furniture’s current condition and which parts are damaged or worn.",
+    photo: { src: "/images/client/frame-detail.webp", alt: "Close-up of welded black metal bracing on a timber panel", caption: "Frame detail" },
   },
   {
     title: "Custom furniture upholstery",
@@ -45,6 +50,7 @@ export const services: readonly ServiceDefinition[] = [
       "Decorative panels",
     ],
     quoteHint: "Share your preferred dimensions, fabric and design if you have them.",
+    photo: { src: "/images/client/rolling-bench.webp", alt: "Timber slat bench with a pale seat cushion and wheels", caption: "Cushioned timber bench" },
   },
   {
     title: "Custom fabrication and special projects",
@@ -58,5 +64,6 @@ export const services: readonly ServiceDefinition[] = [
       "Condominium and residential projects",
     ],
     quoteHint: "Include the type of space, quantities and target schedule if known.",
+    photo: { src: "/images/client/timber-counter.webp", alt: "Timber-front counter with a black metal frame", caption: "Timber and steel counter" },
   },
 ];

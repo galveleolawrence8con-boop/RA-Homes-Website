@@ -2,14 +2,16 @@ import { catalogCategories } from "../data/catalog.js";
 import { services } from "../data/services.js";
 import { escapeHtml } from "./html.js";
 import { icon } from "./icons.js";
+import { renderCardPhoto } from "./card-photo.js";
 
 export function renderServiceCards(heading: "h2" | "h3" = "h3"): string {
   return services.map((service, index) => `<article class="service-entry">
     <a href="#services/${index}" data-page="services/${index}" aria-labelledby="service-${index}">
-      <div><${heading} id="service-${index}">${escapeHtml(service.displayTitle)}</${heading}>
+      ${renderCardPhoto(service.photo)}
+      <div class="image-card-copy"><div><${heading} id="service-${index}">${escapeHtml(service.displayTitle)}</${heading}>
         <p>${escapeHtml(service.description)}</p>
         <ul>${service.items.slice(0, 2).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
-      </div><span class="card-arrow">${icon("arrow")}</span>
+      </div><span class="card-arrow">${icon("arrow")}</span></div>
     </a>
   </article>`).join("");
 }
@@ -17,9 +19,10 @@ export function renderServiceCards(heading: "h2" | "h3" = "h3"): string {
 export function renderCatalogCards(heading: "h2" | "h3" = "h3"): string {
   return catalogCategories.map((category, index) => `<article class="catalog-entry">
     <a href="#catalog/${index}" data-page="catalog/${index}" aria-labelledby="catalog-${index}">
-      <div><${heading} id="catalog-${index}">${escapeHtml(category.title)}</${heading}>
+      ${renderCardPhoto(category.photo)}
+      <div class="image-card-copy"><div><${heading} id="catalog-${index}">${escapeHtml(category.title)}</${heading}>
         <p>${escapeHtml(category.items.slice(0, 3).join(" · "))}</p>
-      </div><span class="card-arrow">${icon("arrow")}</span>
+      </div><span class="card-arrow">${icon("arrow")}</span></div>
     </a>
   </article>`).join("");
 }

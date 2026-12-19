@@ -1,6 +1,7 @@
 import { escapeHtml } from "../components/html.js";
 import { renderFacebookLink } from "../components/contact-links.js";
 import { icon } from "../components/icons.js";
+import { renderCardPhoto } from "../components/card-photo.js";
 import { projectSectors } from "../data/business.js";
 import { services } from "../data/services.js";
 
@@ -8,10 +9,13 @@ export function renderProjects(filter: string): string {
   const filters = ["All", ...projectSectors.map(({ name }) => name)].map((sector) =>
     `<button class="${sector === filter ? "active" : ""}" aria-pressed="${sector === filter}" data-gallery="${escapeHtml(sector)}">${escapeHtml(sector)}</button>`,
   ).join("");
-  const cards = projectSectors.map(({ name, description, serviceIndex }) =>
+  const cards = projectSectors.map(({ name, description, serviceIndex, photo }) =>
     `<article class="project-type" data-sector="${escapeHtml(name)}"${filter !== "All" && filter !== name ? " hidden" : ""}>
-      <h2>${escapeHtml(name)}</h2><p>${escapeHtml(description)}</p>
-      <a class="pub-btn tertiary" href="#services/${serviceIndex}" data-page="services/${serviceIndex}">${escapeHtml(services[serviceIndex].displayTitle)} ${icon("arrow")}</a>
+      ${renderCardPhoto(photo)}
+      <div class="image-card-copy">
+        <div><h2>${escapeHtml(name)}</h2><p>${escapeHtml(description)}</p></div>
+        <a class="pub-btn tertiary" href="#services/${serviceIndex}" data-page="services/${serviceIndex}">${escapeHtml(services[serviceIndex].displayTitle)} ${icon("arrow")}</a>
+      </div>
     </article>`,
   ).join("");
 

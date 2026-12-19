@@ -2,6 +2,7 @@ import { renderServiceCards } from "../components/cards.js";
 import { renderFacebookLink } from "../components/contact-links.js";
 import { escapeHtml } from "../components/html.js";
 import { icon } from "../components/icons.js";
+import { renderCardPhoto } from "../components/card-photo.js";
 import { services } from "../data/services.js";
 
 export function renderServices(): string {
@@ -24,7 +25,7 @@ export function renderServiceDetail(index: number): string {
         <a class="pub-btn tertiary" href="#services" data-page="services">All services</a>
       </div>
     </div>
-    <div class="detail-scope"><h2>What we can help with</h2>
+    <div class="detail-scope">${renderCardPhoto(item.photo)}<h2>What we can help with</h2>
       <ul>${item.items.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>
     </div>
   </section>`;

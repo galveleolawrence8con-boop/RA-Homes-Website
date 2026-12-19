@@ -185,7 +185,7 @@
 .home-services { padding-block-start: clamp(2rem, 4.5vw, 4.75rem); }
 .hero-copy h1 { text-shadow: 0 2px 8px #10170f75; }
 .project-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: clamp(.85rem, 2vw, 1.6rem); }
-.project-type { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.15rem, 2.5vw, 1.75rem); border: 1px solid var(--rule); border-top-color: var(--brass-dark); background: var(--surface); }
+.project-type { display: flex; flex-direction: column; border: 1px solid var(--rule); background: var(--surface); }
 .project-type p { max-width: 55ch; margin-block: .65rem 1rem; }
 .project-type .pub-btn { margin-top: auto; text-align: left; }
 .faq-layout { margin-top: clamp(1.25rem, 3vw, 2rem); }
@@ -241,13 +241,32 @@
 .service-entry, .catalog-entry { min-width: 0; }
 .service-entry a, .catalog-entry a {
   display: flex;
-  gap: 1rem;
-  justify-content: space-between;
-  align-items: flex-start;
-  border-block-start: 1px solid var(--rule);
-  padding-block: clamp(1.1rem, 2.5vw, 2rem);
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--rule);
 }
-#publicApp .service-entry :is(h2, h3), #publicApp .catalog-entry :is(h2, h3) {
+.image-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.75rem);
+}
+.card-photo { position: relative; margin: 0; background: #ede6d9; }
+.card-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.card-photo figcaption {
+  position: absolute;
+  inset: auto auto .5rem .5rem;
+  padding: .2rem .45rem;
+  border-radius: 2px;
+  background: var(--ink);
+  color: white;
+  font-size: .75rem;
+}
+#publicApp :is(.service-entry, .catalog-entry, .project-type) :is(h2, h3) {
   font-size: clamp(1.3rem, 2vw, 2rem);
   margin: 0;
 }
@@ -259,8 +278,7 @@
 .service-entry p, .catalog-entry p { margin-block: .55rem 0; max-width: 54ch; }
 .service-entry ul { margin: .75rem 0 0; padding-inline-start: 1.1em; list-style: disc; font-size: .875rem; }
 .service-entry li::marker { color: var(--brass-dark); }
-.service-entry a { height: 100%; flex-direction: column; padding: clamp(1.1rem, 2.25vw, 2rem); background: var(--surface); border: 1px solid var(--rule); border-top-color: var(--brass-dark); }
-.service-entry .card-arrow { align-self: flex-end; }
+:is(.service-entry, .catalog-entry) .card-arrow { align-self: flex-end; }
 .card-arrow { border: 1px solid var(--brand-dark-gold); color: var(--ink); }
 :is(.service-entry, .catalog-entry) a:is(:hover, :focus-visible) .card-arrow { background: var(--brass); border-color: var(--brass); }
 
@@ -315,12 +333,10 @@
 .material-study figcaption { margin-top: .5rem; color: var(--muted-ink); font-size: .8rem; }
 .material-copy p { margin-top: .85rem; }
 .textile-index + .material-study { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
-.catalog-entry { background: var(--surface); }
-.catalog-entry a { height: 100%; padding-inline: clamp(1rem, 2vw, 1.6rem); border-color: var(--brand-dark-gold); }
-
 .detail-lead p, .about-lead p, .craft-inner p { margin-block: .9rem; max-width: 55ch; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.5rem; }
 .detail-scope { background: #ede6d9; padding: clamp(1rem, 3vw, 2.5rem); border-block-start: 2px solid var(--brass); }
+.detail-scope .card-photo { margin-bottom: 1.25rem; }
 .detail-scope ul { list-style: none; margin: 1rem 0 0; padding: 0; }
 .detail-scope li { border-block-start: 1px solid #d0c5b2; padding-block: .75rem; }
 .workshop-timeline dt { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.7rem); line-height: 1; }

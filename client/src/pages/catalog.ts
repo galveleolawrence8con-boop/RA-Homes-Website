@@ -2,6 +2,7 @@ import { renderCatalogCards, renderMaterialStudy } from "../components/cards.js"
 import { renderFacebookLink } from "../components/contact-links.js";
 import { escapeHtml } from "../components/html.js";
 import { icon } from "../components/icons.js";
+import { renderCardPhoto } from "../components/card-photo.js";
 import { catalogCategories } from "../data/catalog.js";
 
 export function renderCatalog(): string {
@@ -26,7 +27,7 @@ export function renderCatalogDetail(index: number): string {
         <a class="pub-btn tertiary" href="#catalog" data-page="catalog">All textiles</a>
       </div>
     </div>
-    <div class="detail-scope"><h2>Products</h2>
+    <div class="detail-scope">${renderCardPhoto(item.photo)}<h2>Products</h2>
       <ul>${item.items.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>
     </div>
   </section>`;

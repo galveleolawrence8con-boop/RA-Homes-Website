@@ -3,7 +3,7 @@
 ## Client content and assets
 
 - The homepage uses the supplied seating photo. The materials section identifies the decorative brand textures as illustrative. See [showroom photo requirements](showroom-redesign.md) for original service, product, workshop and project photography.
-- Supply original matched photographs and written publication approval before adding the before-and-after visual comparison. The Projects page describes the types of work RA Home takes on.
+- Supply original matched photographs and written publication approval before adding the before-and-after visual comparison. Services, Catalog and Projects use client-supplied photography from the RA Home Canva contact sheet and design template. The catalog uses fabric and upholstery details while category-specific product photos are pending. The Projects page shows types of work alongside furniture photos from the client’s collection.
 - Confirm the workshop address, map pin, Facebook page and ownership, service areas, company history, catalog offerings and service terms before publication. The current details come from the supplied material. Facebook page ownership still needs confirmation.
 - Facebook is the primary direct inquiry channel. The buttons link to the supplied Facebook page. The business email and formal quotation form provide alternatives. The company materials include a business number and the owner directed us to keep it off the site.
 - Confirm separate consent, storage, and retention terms before offering photo uploads. Customers can share project photos directly through approved contact channels.
