@@ -3,7 +3,7 @@ import {
   validateInquiry,
   type InquiryField,
 } from "../../../shared/inquiry.js";
-
+import { services } from "../data/services.js";
 
 export function bindInquiryForm(form: HTMLFormElement, onSuccess: (reference: string) => void): void {
   const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -31,6 +31,8 @@ export function bindInquiryForm(form: HTMLFormElement, onSuccess: (reference: st
       if (feedback.textContent !== nextMessage) feedback.textContent = nextMessage;
       if (invalid) {
         field.setAttribute("aria-invalid", "true");
+        const details = field.closest("details");
+        if (details) details.open = true;
         firstInvalid ??= field;
       } else {
         field.removeAttribute("aria-invalid");
@@ -64,6 +66,23 @@ export function bindInquiryForm(form: HTMLFormElement, onSuccess: (reference: st
     }
   }
 
+  const serviceSelect = form.querySelector<HTMLSelectElement>("#quote-service");
+  const projectHint = form.querySelector("#quote-description-hint");
+  const specs = form.querySelector<HTMLDetailsElement>("#quoteProjectSpecs");
+
+  function updateProjectGuide(): void {
+    const selected = serviceSelect?.value;
+    const guidance = services.find((service) => service.title === selected)?.quoteHint;
+    if (projectHint) {
+      projectHint.textContent = guidance ?? (selected === "Textile products"
+        ? "List the textiles you need, their sizes and quantities."
+        : "Include any requirements you already know.");
+    }
+    if (specs && selected === "Custom furniture upholstery") specs.open = true;
+  }
+
+  serviceSelect?.addEventListener("change", updateProjectGuide);
+  updateProjectGuide();
   form.addEventListener("input", updateContactFields);
   form.addEventListener("change", updateContactFields);
   updateContactFields();

@@ -1,26 +1,27 @@
-import { renderPageHeading } from "../components/headings.js";
 import { escapeHtml } from "../components/html.js";
-import { projectSectorDescriptions, projectSectors } from "../data/business.js";
+import { icon } from "../components/icons.js";
+import { projectSectors } from "../data/business.js";
+import { services } from "../data/services.js";
 
 export function renderProjects(filter: string): string {
-  const filters = ["All", ...projectSectors].map((sector) =>
+  const filters = ["All", ...projectSectors.map(({ name }) => name)].map((sector) =>
     `<button class="${sector === filter ? "active" : ""}" aria-pressed="${sector === filter}" data-gallery="${escapeHtml(sector)}">${escapeHtml(sector)}</button>`,
   ).join("");
-  const cards = projectSectors.map((sector) =>
-    `<article class="project-type" data-sector="${escapeHtml(sector)}"${filter !== "All" && filter !== sector ? " hidden" : ""}>
-      <h2>${escapeHtml(sector)}</h2><p>${escapeHtml(projectSectorDescriptions[sector])}</p>
+  const cards = projectSectors.map(({ name, description, serviceIndex }) =>
+    `<article class="project-type" data-sector="${escapeHtml(name)}"${filter !== "All" && filter !== name ? " hidden" : ""}>
+      <h2>${escapeHtml(name)}</h2><p>${escapeHtml(description)}</p>
+      <a class="pub-btn tertiary" href="#services/${serviceIndex}" data-page="services/${serviceIndex}">${escapeHtml(services[serviceIndex].displayTitle)} ${icon("arrow")}</a>
     </article>`,
   ).join("");
 
-  return `${renderPageHeading("Projects")}<section class="pub-wrap pub-section project-layout">
+  return `<section class="pub-wrap pub-section project-layout">
     <div class="project-selector">
-      <h2>Project types</h2>
+      <h1 class="content-title">Project types</h1>
       <div class="filter-pills project-filters" role="group" aria-label="Filter project types">${filters}</div>
     </div>
     <div class="project-results">
       <div class="project-types">${cards}</div>
       <p class="sr-only" id="projectFilterStatus" role="status"></p>
-      <a class="pub-btn tertiary" href="#quote" data-page="quote">Discuss your project</a>
     </div>
   </section>`;
 }

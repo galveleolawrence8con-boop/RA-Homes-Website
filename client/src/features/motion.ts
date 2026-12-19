@@ -25,7 +25,7 @@ export function observePageMotion(main: HTMLElement): void {
   }, { rootMargin: "0px 0px -4% 0px", threshold: 0.05 });
 
   for (const element of main.querySelectorAll(
-    ".pub-section-title, .pub-card figure, .detail-public figure, .pub-band .band-grid",
+    ".pub-section-title, .service-entry, .catalog-entry, .material-study figure, .process-steps li, .market-index article",
   )) {
     observer.observe(element);
   }

@@ -1,10 +1,9 @@
 import { icon } from "../components/icons.js";
-import { renderPageHeading } from "../components/headings.js";
 
 const questions = [
   [
     "How do I request a quotation?",
-    "Share your project details and any measurements you have.",
+    "Send a quote request with the service you need, a brief description and any measurements you have.",
   ],
   [
     "How are prices determined?",
@@ -33,7 +32,8 @@ export function renderFaq(): string {
     { title: "Quotes and timelines", entries: questions.slice(0, 4) },
     { title: "Workmanship and coverage", entries: questions.slice(4) },
   ];
-  return `${renderPageHeading("Frequently asked questions")}<div class="pub-wrap pub-section faq-groups">
+  return `<div class="pub-wrap pub-section faq-groups">
+    <h1 class="content-title">Frequently asked questions</h1>
     ${groups.map(({ title, entries }) => `<section class="faq-layout"><h2>${title}</h2>
       <div class="faq-list">${entries.map(([question, answer]) =>
         `<details><summary><span>${question}</span><span class="faq-toggle">${icon("plus")}</span></summary><p>${answer}</p></details>`,

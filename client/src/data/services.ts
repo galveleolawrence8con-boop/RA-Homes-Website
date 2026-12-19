@@ -1,57 +1,62 @@
 export interface ServiceDefinition {
   title: string;
+  displayTitle: string;
   description: string;
   items: readonly string[];
-  image: "hero" | "charcoal" | "ripples" | "smooth";
+  quoteHint: string;
 }
 
 export const services: readonly ServiceDefinition[] = [
   {
     title: "Upholstery services",
+    displayTitle: "Reupholstery",
     description:
-      "Refresh sofas, armchairs, dining chairs, headboards and wall panels with new materials, comfortable foam and skilled workmanship.",
+      "Recover sofas, chairs and headboards, or replace worn fillings for a more comfortable seat.",
     items: [
       "Sofa and chair reupholstery",
       "Headboards and wall panels",
       "Foam replacement",
       "Frame repair and reinforcement",
     ],
-    image: "hero",
+    quoteHint: "Tell us which pieces need recovering and whether the cushioning or frame needs attention.",
   },
   {
     title: "Furniture restoration",
+    displayTitle: "Furniture restoration",
     description:
-      "Restore worn or damaged furniture for homes, hotels, restaurants and offices rather than replacing it.",
+      "Repair and refurbish worn furniture for homes, hotels, restaurants and offices.",
     items: [
       "Sofa restoration",
       "Office furniture repair",
       "Hotel and restaurant seating",
       "Refurbishment",
     ],
-    image: "charcoal",
+    quoteHint: "Describe the furniture’s current condition and which parts are damaged or worn.",
   },
   {
     title: "Custom furniture upholstery",
+    displayTitle: "Made-to-order upholstery",
     description:
-      "Made-to-order sofas, chairs, headboards, upholstered bed frames and decorative panels tailored to a client’s specifications.",
+      "Commission upholstered furniture or panels made to suit your space.",
     items: [
       "Custom sofas and chairs",
       "Custom headboards",
       "Upholstered bed frames",
       "Decorative panels",
     ],
-    image: "smooth",
+    quoteHint: "Share your preferred dimensions, fabric and design if you have them.",
   },
   {
     title: "Custom fabrication and special projects",
+    displayTitle: "Fabrication and special projects",
     description:
-      "Custom upholstery solutions for larger hospitality, corporate, condominium and residential projects.",
+      "Plan custom seating and upholstery for larger residential or commercial spaces.",
     items: [
       "Hotels and resorts",
       "Restaurant seating",
       "Corporate furniture",
       "Condominium and residential projects",
     ],
-    image: "ripples",
+    quoteHint: "Include the type of space, quantities and target schedule if known.",
   },
 ];

@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("/fonts/lora-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 @theme {
   --color-navy: #0e243f;
   --color-white: #ffffff;
@@ -8,6 +21,9 @@
 }
 
 :root {
+  --display: "Playfair Display", Georgia, serif;
+  --reading: "Lora", Georgia, serif;
+  --ui: system-ui, sans-serif;
   --navy: #0e243f;
   --gold: #c8a439;
   --brand-dark-gold: #91792b;
@@ -30,8 +46,8 @@
 html { scroll-padding-block-start: var(--header-clearance); }
 body { margin: 0; }
 [hidden]:not([hidden="until-found"]) { display: none !important; }
-#publicApp { background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; min-height: 100vh; }
-#publicApp :is(h1, h2, h3) { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.1; }
+#publicApp { background: var(--paper); color: var(--ink); font-family: var(--ui); min-height: 100vh; }
+#publicApp :is(h1, h2, h3) { font-family: var(--display); font-weight: 500; line-height: 1.1; }
 #publicApp h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); letter-spacing: -.025em; margin: 0; }
 #publicApp h3 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); margin: 0; }
 #publicApp p { color: var(--muted-ink); line-height: 1.6; }
@@ -64,7 +80,7 @@ body { margin: 0; }
 .pub-nav { position: relative; display: flex; align-items: center; justify-content: space-between; }
 .pub-brand { display: flex; align-items: center; flex: none; color: var(--ink); }
 .pub-brand img { object-fit: contain; }
-.pub-brand b { display: block; font-family: Georgia, "Times New Roman", serif; }
+.pub-brand b { display: block; font-family: var(--display); }
 .pub-brand small { display: block; font-weight: 700; }
 .pub-navlinks { display: flex; align-items: center; }
 .pub-nav-actions { flex: none; }
@@ -77,17 +93,6 @@ body { margin: 0; }
 .hero-photo { position: absolute; inset: 0; z-index: -2; }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 58%; }
 .hero-buttons { display: flex; flex-wrap: wrap; }
-.pub-band .band-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; }
-
-.pub-card { display: flex; flex-direction: column; min-width: 0; }
-.pub-card figure, .detail-public figure { position: relative; overflow: hidden; margin: 0; }
-.pub-card figure img, .detail-public figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pub-card figcaption, .detail-public figcaption { position: absolute; font-size: .7rem; color: white; }
-.pub-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; justify-content: space-between; margin-top: 2rem; }
-.detail-public { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-.pub-checklist { padding: 0; list-style: none; margin: 1.25rem 0; }
-.pub-checklist li { border-bottom: 1px solid var(--rule); padding-block: .7rem; }
-.pub-checklist li::before { content: "\2713"; color: var(--brass-dark); margin-right: .65rem; }
 .filter-pills { display: flex; flex-wrap: wrap; }
 .filter-pills button { min-height: 44px; }
 .project-types { border-block-start: 1px solid var(--rule); }
@@ -132,7 +137,6 @@ body { margin: 0; }
 
 @media (max-width: 900px) {
   :root { --header-clearance: 78px; }
-  .detail-public, .pub-band .band-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 540px) {
   .pub-form-grid { grid-template-columns: minmax(0, 1fr); }

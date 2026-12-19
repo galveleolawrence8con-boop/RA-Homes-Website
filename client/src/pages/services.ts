@@ -1,14 +1,29 @@
-import { renderServiceCards, renderImage } from "../components/cards.js";
-import { renderPageHeading } from "../components/headings.js";
+import { renderServiceCards } from "../components/cards.js";
 import { escapeHtml } from "../components/html.js";
+import { icon } from "../components/icons.js";
 import { services } from "../data/services.js";
 
 export function renderServices(): string {
-  return `${renderPageHeading("Our services")}<section class="pub-wrap pub-section listing-section"><div class="service-index service-index-featured">${renderServiceCards()}</div><div class="pub-cta"><div><h2>Tell us what you need.</h2><p>Prices, materials, measurements and timelines are discussed in a project-specific quotation.</p></div><button class="pub-btn primary" data-page="quote">Request a quotation</button></div></section>`;
+  return `<section class="pub-wrap pub-section listing-section">
+    <div class="pub-section-title editorial-title"><h1 class="content-title">Upholstery and restoration services</h1></div>
+    <div class="showroom-services">${renderServiceCards("h2")}</div>
+  </section>`;
 }
 
 export function renderServiceDetail(index: number): string {
   const item = services[index];
   if (!item) return renderServices();
-  return `<div class="pub-wrap pub-section detail-public"><figure>${renderImage(item.image, item.image === "hero" ? "Illustrative interior" : "Brand fabric texture")}<figcaption>${item.image === "hero" ? "Illustrative image, not an actual client project" : "Illustrative fabric texture"}</figcaption></figure><div><h1 class="content-title">${escapeHtml(item.title)}</h1><p class="detail-intro">${escapeHtml(item.description)}</p><ul class="pub-checklist">${item.items.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul><a class="back-link" href="#services" data-page="services">All services</a><button class="pub-btn primary" data-page="quote" data-service="${escapeHtml(item.title)}">Request a quote</button></div></div>`;
+  const query = new URLSearchParams({ service: item.title });
+  return `<section class="pub-wrap pub-section showroom-detail">
+    <div class="detail-lead"><h1 class="content-title">${escapeHtml(item.displayTitle)}</h1><p>${escapeHtml(item.description)}</p>
+      <p>${escapeHtml(item.quoteHint)}</p>
+      <div class="detail-actions">
+        <a class="pub-btn primary" href="#quote?${query}" data-page="quote" data-service="${escapeHtml(item.title)}">Request a quote ${icon("arrow")}</a>
+        <a class="pub-btn tertiary" href="#services" data-page="services">All services</a>
+      </div>
+    </div>
+    <div class="detail-scope"><h2>What we can help with</h2>
+      <ul>${item.items.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>
+    </div>
+  </section>`;
 }

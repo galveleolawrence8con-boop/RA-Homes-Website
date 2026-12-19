@@ -13,13 +13,8 @@ export const business = {
 } as const;
 
 export const projectSectors = [
-  "Residential / condominium",
-  "Hospitality / food service",
-  "Corporate / commercial",
+  { name: "Residential / condominium", description: "Sofas, headboards, chairs and home fabric accents.", serviceIndex: 0 },
+  { name: "Hospitality", description: "Upholstery for hotels and resorts, including seating and headboards.", serviceIndex: 3 },
+  { name: "Restaurants", description: "Dining chairs and custom restaurant seating made for the space.", serviceIndex: 3 },
+  { name: "Corporate / commercial", description: "Office seating restoration and upholstery for commercial interiors.", serviceIndex: 1 },
 ] as const;
-
-export const projectSectorDescriptions: Record<(typeof projectSectors)[number], string> = {
-  "Residential / condominium": "Sofas, headboards, chairs and home fabric accents.",
-  "Hospitality / food service": "Hotel upholstery, restaurant seating and hospitality textile supply.",
-  "Corporate / commercial": "Office seating, furniture restoration and custom bulk projects.",
-};

@@ -1,6 +1,18 @@
-import { renderImage } from "../components/cards.js";
+import { icon } from "../components/icons.js";
 
 export function renderAbout(): string {
-  return `<div class="pub-wrap pub-section detail-public about-story"><figure class="about-photo">${renderImage("hero", "Upholstered living room")}<figcaption>Illustrative interior</figcaption></figure><div class="story-copy"><h1 class="content-title">From San Mateo, Rizal</h1><p>RA Home began as Aileen’s Dry Goods and Upholstery in 2016 and incorporated in 2022. Today the team works with homeowners, hotels, restaurants and offices.</p><p>Founder Aileen Malenab leads the team, which includes a master upholsterer with over 15 years of experience.</p></div></div>
-    <section class="pub-wrap pub-section no-top"><div class="values-index" aria-label="What guides our work"><article class="value-card"><h3>Mission</h3><p>Provide professional upholstery and restoration through skilled craftsmanship, honest workmanship and dependable service.</p></article><article class="value-card"><h3>Vision</h3><p>Become a trusted leader in premium upholstery and restoration for homes, hospitality and corporate spaces.</p></article><article class="value-card"><h3>Integrity</h3><p>Conduct every project with honesty, transparency, responsibility and attention to quality.</p></article></div></section>`;
+  return `<section class="pub-wrap pub-section about-editorial">
+    <div class="about-lead"><h1 class="content-title">The people behind RA Home</h1>
+      <p>Founder Aileen Malenab leads our San Mateo workshop. Our team includes a master upholsterer with over 15 years of experience.</p>
+      <p>We restore and make furniture for homes, hotels, restaurants and offices, from recovering a chair to planning upholstery for an entire space.</p>
+    </div>
+    <dl class="workshop-timeline">
+      <div><dt>2016</dt><dd>Opened as Aileen’s Dry Goods and Upholstery.</dd></div>
+      <div><dt>2022</dt><dd>Incorporated as RA Home Accent and Upholstery Inc.</dd></div>
+    </dl>
+  </section>
+  <section class="craft-band"><div class="pub-wrap craft-inner">
+    <div><h2>What goes into the work</h2><p>We look at the cover, cushioning and frame to determine what needs attention. The quotation sets out the proposed scope, from a foam replacement to reupholstery or frame reinforcement.</p><a class="pub-btn tertiary" href="#services" data-page="services">See our services ${icon("arrow")}</a></div>
+    <div><h2>What guides us</h2><p>Our mission is to provide dependable upholstery and restoration through skilled workmanship. We aim to be a trusted partner by discussing the work openly and paying attention to the details.</p></div>
+  </div></section>`;
 }

@@ -1,12 +1,20 @@
-import { renderCatalogCards, renderServiceCards } from "../components/cards.js";
-import { business } from "../data/business.js";
+import { renderMaterialStudy, renderServiceCards } from "../components/cards.js";
+import { projectSectors } from "../data/business.js";
 import { icon } from "../components/icons.js";
+
+const processSteps = [
+  ["Consultation", "Tell us about the piece, space or textile order."],
+  ["Assessment and quote", "Share measurements and photos so we can assess the work."],
+  ["Confirmation", "Review the quotation and confirm arrangements."],
+  ["Work begins", "We upholster, restore or fabricate to the agreed scope."],
+  ["Completion", "Arrange delivery or installation where applicable."],
+] as const;
 
 export function renderHome(): string {
   return `<section class="showroom-hero" aria-labelledby="home-heading">
     <div class="hero-copy">
-      <h1 id="home-heading">Upholstery.<br>Restoration.<br>Made to order.</h1>
-      <p>Furniture and textiles for homes, hospitality and commercial spaces.</p>
+      <h1 id="home-heading">Upholstery and<br>furniture restoration</h1>
+      <p>Renew a piece you love or commission furniture and textiles for your space.</p>
       <div class="hero-buttons">
         <a class="pub-btn primary" href="#quote" data-page="quote">Request a quote ${icon("arrow")}</a>
         <a class="pub-btn light-outline" href="#services" data-page="services">Explore services ${icon("arrow")}</a>
@@ -16,20 +24,29 @@ export function renderHome(): string {
       <img src="/images/home/ra-home-seating.jpg" width="1637" height="1091" alt="Cushioned timber seating and a glass coffee table framed by greenery" fetchpriority="high">
     </div>
   </section>
+  <div class="credibility-strip"><div class="pub-wrap credibility-inner">
+    <span>Established in 2016</span><span>San Mateo, Rizal</span><a href="#about" data-page="about">Meet RA Home ${icon("arrow")}</a>
+  </div></div>
   <section class="pub-wrap pub-section home-services">
-    <div class="pub-section-title editorial-title"><h2>Work we take on</h2></div>
-    <div class="service-index service-index-featured">${renderServiceCards()}</div>
+    <div class="pub-section-title editorial-title"><h2>What we work on</h2></div>
+    <div class="showroom-services">${renderServiceCards()}</div>
   </section>
-  <section class="pub-band"><div class="pub-wrap band-grid">
-    <div><h2>From our workshop<br>in San Mateo, Rizal.</h2><p>RA Home began as Aileen’s Dry Goods and Upholstery in 2016.</p></div>
-    <div class="workshop-actions">
-      <a href="#about" data-page="about">Our story ${icon("arrow")}</a>
-      <a href="#projects" data-page="projects">Explore project types ${icon("arrow")}</a>
-      <a href="${business.mapUrl}" target="_blank" rel="noopener noreferrer">Get directions ${icon("external")}</a>
+  <section class="restoration-section"><div class="pub-wrap restoration-story">
+    <div><h2>A second life for a worn sectional</h2><p>A peeling black sectional was reupholstered in a warm neutral, suede-like fabric.</p>
+      <a class="pub-btn tertiary" href="#services/1" data-page="services/1">Explore restoration ${icon("arrow")}</a>
     </div>
+    <dl><div><dt>Before</dt><dd>Worn and peeling black upholstery</dd></div><div><dt>After</dt><dd>Warm neutral upholstery with a soft finish</dd></div></dl>
   </div></section>
-  <section class="pub-wrap pub-section">
-    <div class="pub-section-title editorial-title"><h2>Textiles</h2><a class="pub-btn tertiary" href="#catalog" data-page="catalog">View the catalog ${icon("arrow")}</a></div>
-    <div class="catalog-index">${renderCatalogCards()}</div>
-  </section>`;
+  <section class="pub-wrap pub-section process-section">
+    <div class="pub-section-title editorial-title"><h2>From inquiry to delivery</h2></div>
+    <ol class="process-steps">${processSteps.map(([title, description]) => `<li><h3>${title}</h3><p>${description}</p></li>`).join("")}</ol>
+  </section>
+  <section class="pub-wrap pub-section no-top">
+    <div class="pub-section-title editorial-title"><h2>Spaces we work in</h2></div>
+    <div class="market-index">${projectSectors.map(({ name, description }) => `<article><a href="#projects?${new URLSearchParams({ sector: name })}" data-page="projects" data-project-sector="${name}"><h3>${name}</h3>${icon("arrow")}</a><p>${description}</p></article>`).join("")}</div>
+  </section>
+  <div class="pub-wrap pub-section no-top">
+    ${renderMaterialStudy()}
+    <a class="pub-btn tertiary material-link" href="#catalog" data-page="catalog">Explore the textile catalog ${icon("arrow")}</a>
+  </div>`;
 }

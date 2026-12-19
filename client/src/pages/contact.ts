@@ -1,11 +1,10 @@
 import { business } from "../data/business.js";
-import { renderPageHeading } from "../components/headings.js";
 import { icon } from "../components/icons.js";
 import { renderContactLinks } from "../components/contact-links.js";
 
 export function renderContact(): string {
-  return `${renderPageHeading("Contact RA Home")}<section class="pub-wrap pub-section contact-layout" aria-label="Contact and workshop information">
-    <div class="contact-panel channels-panel"><h2>Project inquiries</h2>
+  return `<section class="pub-wrap pub-section contact-layout">
+    <div class="contact-panel channels-panel"><h1 class="content-title">Contact RA Home</h1>
       ${renderContactLinks()}
       <a class="pub-btn secondary" href="#quote" data-page="quote">Request a quote ${icon("arrow")}</a>
     </div>

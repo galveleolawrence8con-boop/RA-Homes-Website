@@ -2,6 +2,7 @@ import "./styles/main.css";
 import "./styles/motion.css";
 import "./styles/editorial.css";
 import { renderHeader } from "./components/header.js";
+import { projectSectors } from "./data/business.js";
 import { renderFooter } from "./components/footer.js";
 import { bindInquiryForm } from "./features/inquiry.js";
 import { observePageMotion } from "./features/motion.js";
@@ -52,13 +53,14 @@ function pageContent(route: PublicRoute): string {
     case "catalog":
       return renderCatalog();
     case "projects":
+      galleryFilter = projectSectors.find(({ name }) => name === route.query.get("sector"))?.name ?? "All";
       return renderProjects(galleryFilter);
     case "faq":
       return renderFaq();
     case "contact":
       return renderContact();
     case "quote":
-      return renderQuote(route.query.get("service") ?? "");
+      return renderQuote(route.query.get("service") ?? "", route.query.get("category") ?? "");
     case "success":
       return inquiryReference ? renderSuccess(inquiryReference) : renderQuote();
     case "service-detail":
@@ -124,6 +126,8 @@ document.addEventListener("click", (event) => {
     const nextFilter = galleryButton.dataset.gallery ?? "All";
     if (nextFilter === galleryFilter) return;
     galleryFilter = nextFilter;
+    const query = nextFilter === "All" ? "" : "?" + new URLSearchParams({ sector: nextFilter });
+    window.history.replaceState(null, "", "#projects" + query);
     const main = root.querySelector<HTMLElement>("main");
     if (main) applyProjectFilter(main, galleryFilter);
     return;
@@ -135,8 +139,12 @@ document.addEventListener("click", (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
   }
-  const service = pageButton.dataset.service;
-  navigateTo(pageButton.dataset.page, service ? { service } : {});
+  const params: Record<string, string> = {};
+  const { service, category, projectSector } = pageButton.dataset;
+  if (service) params.service = service;
+  if (category) params.category = category;
+  if (projectSector) params.sector = projectSector;
+  navigateTo(pageButton.dataset.page, params);
 });
 
 document.addEventListener("keydown", (event) => {

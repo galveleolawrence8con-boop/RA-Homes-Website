@@ -1,6 +1,6 @@
-import { renderPageHeading } from "../components/headings.js";
 import { escapeHtml } from "../components/html.js";
 import { renderContactLinks } from "../components/contact-links.js";
+import { catalogCategories } from "../data/catalog.js";
 import { permittedContactMethods, permittedCustomerTypes, permittedServices, textLimits, type InquiryField } from "../../../shared/inquiry.js";
 
 const contactLabels = {
@@ -28,7 +28,7 @@ function field(
     (hint ? '<small id="' + id + '-hint">' + hint + '</small>' : "") +
     '<span class="quote-field-error" id="' + id + '-error" hidden></span></div>';
 }
-export function renderQuote(selectedService = ""): string {
+export function renderQuote(selectedService = "", selectedCategory = ""): string {
   const serviceOptions = permittedServices
     .map((service) => `<option value="${escapeHtml(service)}" ${selectedService === service ? "selected" : ""}>${escapeHtml(service)}</option>`)
     .join("");
@@ -38,17 +38,27 @@ export function renderQuote(selectedService = ""): string {
   const contactOptions = permittedContactMethods
     .map((method) => `<option value="${method}">${contactLabels[method]}</option>`)
     .join("");
+  const category = selectedService === "Textile products"
+    ? catalogCategories.find((entry) => entry.title === selectedCategory)
+    : undefined;
 
-  return `${renderPageHeading("Request a quotation")}<div class="pub-wrap pub-section quote-layout"><div class="quote-main"><div id="quoteAvailability" role="status">Checking form availability&hellip;</div><form id="quoteForm" class="quote-form" hidden novalidate>
+  return `<div class="pub-wrap pub-section quote-layout"><div class="quote-main"><h1 class="content-title">Request a quote</h1><div id="quoteAvailability" role="status">Checking form availability&hellip;</div><form id="quoteForm" class="quote-form" hidden novalidate>
+    <fieldset class="quote-group"><legend>Service</legend>
+      ${field("service", "What can we help with?", '<select><option value="">Select a service</option>' + serviceOptions + '</select>', { required: true })}
+    </fieldset>
     <fieldset class="quote-group"><legend>Project details</legend>
     <div class="pub-form-grid">
-      ${field("service", "Service or product", '<select><option value="">Select a service</option>' + serviceOptions + '</select>', { required: true, full: true })}
-      ${field("furniture", "Furniture / space", '<input placeholder="e.g. 3-seater sofa">', { required: true })}
-      ${field("dimensions", "Measurements", '<input placeholder="e.g. 210 × 90 × 85 cm">')}
-      ${field("material", "Preferred material", '<input placeholder="e.g. linen, leather, fabric">')}
+      ${field("furniture", "Furniture, space or textiles", '<input' + (category ? ' value="' + escapeHtml(category.title) + '"' : '') + '>', { required: true })}
       ${field("location", "Location", '<input placeholder="City / province">')}
-      ${field("description", "Project description", '<textarea rows="5" placeholder="Tell us about the condition, quantity, design or other requirements."></textarea>', { required: true, full: true })}
+      ${field("description", "What do you need done?", '<textarea rows="4"></textarea>', { required: true, full: true, hint: "Include any requirements you already know." })}
     </div>
+    <details class="quote-specs" id="quoteProjectSpecs">
+      <summary>Measurements and material (optional)</summary>
+      <div class="pub-form-grid">
+        ${field("dimensions", "Measurements", '<input placeholder="e.g. 210 × 90 × 85 cm">')}
+        ${field("material", "Preferred material", '<input>')}
+      </div>
+    </details>
     </fieldset>
     <fieldset class="quote-group"><legend>Contact details</legend>
     <div class="pub-form-grid">

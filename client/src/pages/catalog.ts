@@ -1,13 +1,31 @@
-import { renderCatalogCards, renderImage } from "../components/cards.js";
+import { renderCatalogCards, renderMaterialStudy } from "../components/cards.js";
 import { escapeHtml } from "../components/html.js";
+import { icon } from "../components/icons.js";
 import { catalogCategories } from "../data/catalog.js";
 
 export function renderCatalog(): string {
-  return `<section class="pub-wrap pub-section listing-section"><div class="editorial-title pub-section-title"><h1 class="content-title">Explore textiles</h1></div><div class="catalog-index">${renderCatalogCards()}</div><div class="pub-cta"><div><h2>Tell us what you need.</h2><p>Prices, materials, measurements and timelines are discussed in a project-specific quotation.</p></div><button class="pub-btn primary" data-page="quote">Request a quotation</button></div></section>`;
+  return `<section class="pub-wrap pub-section listing-section">
+    <div class="editorial-title pub-section-title"><h1 class="content-title">Textile catalog</h1></div>
+    <div class="textile-index">${renderCatalogCards("h2")}</div>
+    ${renderMaterialStudy()}
+  </section>`;
 }
 
 export function renderCatalogDetail(index: number): string {
   const item = catalogCategories[index];
   if (!item) return renderCatalog();
-  return `<div class="pub-wrap pub-section detail-public"><figure>${renderImage(item.image, item.image === "hero" ? "Illustrative interior" : "Brand fabric texture")}<figcaption>${item.image === "hero" ? "Illustrative image, not an actual client project" : "Illustrative fabric texture"}</figcaption></figure><div><h1 class="content-title">${escapeHtml(item.title)}</h1><p class="detail-intro">${escapeHtml(item.description)}</p><ul class="pub-checklist">${item.items.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul><a class="back-link" href="#catalog" data-page="catalog">All catalog categories</a><button class="pub-btn primary" data-page="quote" data-service="Textile products">Request a quote</button></div></div>`;
+  const service = "Textile products";
+  const query = new URLSearchParams({ service, category: item.title });
+  return `<section class="pub-wrap pub-section showroom-detail">
+    <div class="detail-lead"><h1 class="content-title">${escapeHtml(item.title)}</h1><p>${escapeHtml(item.description)}</p>
+      <p>Include the items, sizes and quantities you need in your inquiry.</p>
+      <div class="detail-actions">
+        <a class="pub-btn primary" href="#quote?${query}" data-page="quote" data-service="${service}" data-category="${escapeHtml(item.title)}">Inquire about these textiles ${icon("arrow")}</a>
+        <a class="pub-btn tertiary" href="#catalog" data-page="catalog">All textiles</a>
+      </div>
+    </div>
+    <div class="detail-scope"><h2>Products</h2>
+      <ul>${item.items.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>
+    </div>
+  </section>`;
 }

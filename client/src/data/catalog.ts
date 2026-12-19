@@ -2,7 +2,6 @@ export interface CatalogCategory {
   title: string;
   description: string;
   items: readonly string[];
-  image: "hero" | "charcoal" | "ripples" | "smooth";
 }
 
 export const catalogCategories: readonly CatalogCategory[] = [
@@ -16,7 +15,6 @@ export const catalogCategories: readonly CatalogCategory[] = [
       "Bed runners and skirts",
       "Sofa covers",
     ],
-    image: "smooth",
   },
   {
     title: "Home textiles",
@@ -28,13 +26,11 @@ export const catalogCategories: readonly CatalogCategory[] = [
       "Table covers and runners",
       "Decorative textiles",
     ],
-    image: "ripples",
   },
   {
     title: "Commercial and institutional supply",
     description:
       "Textile solutions and bulk orders for business and institutional requirements.",
     items: ["Doormats", "Bulk textile supplies", "Hospitality textile orders"],
-    image: "charcoal",
   },
 ];
