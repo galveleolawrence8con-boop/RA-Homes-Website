@@ -296,7 +296,7 @@
 .market-index article { border-block: 1px solid var(--rule); padding-block: .65rem 1rem; }
 .market-index a { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: .5rem; }
 
-.material-study, .showroom-detail, .about-editorial {
+.material-study, .about-editorial {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(1.5rem, 6vw, 6rem);
@@ -309,12 +309,25 @@
 .material-study figcaption { margin-top: .5rem; color: var(--muted-ink); font-size: .8rem; }
 .material-copy p { margin-top: .85rem; }
 .textile-index + .material-study { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
-.detail-lead p, .about-lead p, .craft-inner p { margin-block: .9rem; max-width: 55ch; }
+.showroom-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "photo lead" "photo scope";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  padding-block-start: clamp(2rem, 5vw, 4.75rem);
+}
+.showroom-detail > .card-photo { grid-area: photo; border-radius: var(--radius-media); overflow: clip; }
+.detail-lead { grid-area: lead; }
+.detail-description, .about-lead p, .craft-inner p { margin-block: .9rem; max-width: 55ch; }
+.detail-description { margin-bottom: 0; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.5rem; }
-.detail-scope { background: #ede6d9; padding: clamp(1rem, 3vw, 2.5rem); border-block-start: 2px solid var(--brass); }
-.detail-scope .card-photo { margin-bottom: 1.25rem; }
-.detail-scope ul { list-style: none; margin: 1rem 0 0; padding: 0; }
-.detail-scope li { border-block-start: 1px solid #d0c5b2; padding-block: .75rem; }
+.detail-scope { grid-area: scope; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+#publicApp .detail-scope h2 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
+.detail-scope ul { list-style: disc; margin: .75rem 0 0; padding-inline-start: 1.2rem; }
+.detail-scope li + li { margin-top: .35rem; }
+.detail-scope li::marker { color: var(--brass-dark); }
 .workshop-timeline dt { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.7rem); line-height: 1; }
 .workshop-timeline dd { align-self: center; }
 .craft-band { background: #ede6d9; }
@@ -326,7 +339,12 @@
   .showroom-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
-  .restoration-story, .process-inner, .material-study, .showroom-detail, .about-editorial, .craft-inner { grid-template-columns: minmax(0, 1fr); }
+  .restoration-story, .process-inner, .material-study, .about-editorial, .craft-inner { grid-template-columns: minmax(0, 1fr); }
+  .showroom-detail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "lead" "photo" "scope";
+    grid-template-rows: auto;
+  }
   .credibility-inner { column-gap: 1rem; row-gap: .2rem; }
 }
 @media (max-width: 540px) {

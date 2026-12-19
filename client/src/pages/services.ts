@@ -1,7 +1,6 @@
 import { renderServiceCards } from "../components/cards.js";
-import { escapeHtml } from "../components/html.js";
 import { renderInquiryLink } from "../components/inquiry-dialog.js";
-import { renderCardPhoto } from "../components/card-photo.js";
+import { renderShowroomDetail } from "../components/showroom-detail.js";
 import { services } from "../data/services.js";
 
 export function renderServices(): string {
@@ -14,16 +13,13 @@ export function renderServices(): string {
 export function renderServiceDetail(index: number): string {
   const item = services[index];
   if (!item) return renderServices();
-  return `<section class="pub-wrap pub-section showroom-detail">
-    <div class="detail-lead"><h1 class="content-title">${escapeHtml(item.displayTitle)}</h1><p>${escapeHtml(item.description)}</p>
-      <p>${escapeHtml(item.quoteHint)}</p>
-      <div class="detail-actions">
-        ${renderInquiryLink("Inquire About This Service", { service: item.title }, "primary")}
-        <a class="pub-btn tertiary" href="#services" data-page="services">All services</a>
-      </div>
-    </div>
-    <div class="detail-scope">${renderCardPhoto(item.photo)}<h2>What we can help with</h2>
-      <ul>${item.items.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>
-    </div>
-  </section>`;
+  return renderShowroomDetail({
+    title: item.displayTitle,
+    description: item.description,
+    photo: item.detailPhoto ?? item.photo,
+    scope: "What we can help with",
+    items: item.items,
+    actions: `${renderInquiryLink("Inquire About This Service", { service: item.title }, "primary")}
+      <a class="pub-btn tertiary" href="#services" data-page="services">All services</a>`,
+  });
 }

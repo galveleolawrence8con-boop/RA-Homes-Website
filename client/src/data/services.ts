@@ -5,8 +5,8 @@ export interface ServiceDefinition {
   displayTitle: string;
   description: string;
   items: readonly string[];
-  quoteHint: string;
   photo: CardPhoto;
+  detailPhoto?: CardPhoto;
 }
 
 export const services: readonly ServiceDefinition[] = [
@@ -21,7 +21,6 @@ export const services: readonly ServiceDefinition[] = [
       "Foam replacement",
       "Frame repair and reinforcement",
     ],
-    quoteHint: "Tell us which pieces need recovering and whether the cushioning or frame needs attention.",
     photo: { src: "/images/client/upholstered-seat.webp", alt: "Gray upholstered seat with a timber edge and black metal base", caption: "Upholstered seat" },
   },
   {
@@ -35,8 +34,8 @@ export const services: readonly ServiceDefinition[] = [
       "Hotel and restaurant seating",
       "Refurbishment",
     ],
-    quoteHint: "Describe the furniture’s current condition and which parts are damaged or worn.",
     photo: { src: "/images/client/frame-detail.webp", alt: "Close-up of welded black metal bracing on a timber panel", caption: "Frame detail" },
+    detailPhoto: { src: "/images/client/lounge-seat.webp", alt: "Gray upholstered bench with a timber and steel frame", caption: "Upholstered seating with a timber and steel frame" },
   },
   {
     title: "Custom furniture upholstery",
@@ -49,7 +48,6 @@ export const services: readonly ServiceDefinition[] = [
       "Upholstered bed frames",
       "Decorative panels",
     ],
-    quoteHint: "Share your preferred dimensions, fabric and design if you have them.",
     photo: { src: "/images/client/rolling-bench.webp", alt: "Timber slat bench with a pale seat cushion and wheels", caption: "Cushioned timber bench" },
   },
   {
@@ -63,7 +61,6 @@ export const services: readonly ServiceDefinition[] = [
       "Corporate furniture",
       "Condominium and residential projects",
     ],
-    quoteHint: "Include the type of space, quantities and target schedule if known.",
     photo: { src: "/images/client/timber-counter.webp", alt: "Timber-front counter with a black metal frame", caption: "Timber and steel counter" },
   },
 ];

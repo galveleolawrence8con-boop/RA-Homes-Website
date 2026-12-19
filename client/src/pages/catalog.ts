@@ -1,7 +1,6 @@
 import { renderCatalogCards, renderMaterialStudy } from "../components/cards.js";
-import { escapeHtml } from "../components/html.js";
 import { renderInquiryLink } from "../components/inquiry-dialog.js";
-import { renderCardPhoto } from "../components/card-photo.js";
+import { renderShowroomDetail } from "../components/showroom-detail.js";
 import { catalogCategories } from "../data/catalog.js";
 
 export function renderCatalog(): string {
@@ -15,16 +14,13 @@ export function renderCatalog(): string {
 export function renderCatalogDetail(index: number): string {
   const item = catalogCategories[index];
   if (!item) return renderCatalog();
-  return `<section class="pub-wrap pub-section showroom-detail">
-    <div class="detail-lead"><h1 class="content-title">${escapeHtml(item.title)}</h1><p>${escapeHtml(item.description)}</p>
-      <p>Include the items, sizes and quantities you need in your inquiry.</p>
-      <div class="detail-actions">
-        ${renderInquiryLink("Inquire About This Item", { category: item.title }, "primary")}
-        <a class="pub-btn tertiary" href="#catalog" data-page="catalog">All textiles</a>
-      </div>
-    </div>
-    <div class="detail-scope">${renderCardPhoto(item.photo)}<h2>Products</h2>
-      <ul>${item.items.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>
-    </div>
-  </section>`;
+  return renderShowroomDetail({
+    title: item.title,
+    description: item.description,
+    photo: item.photo,
+    scope: "Products",
+    items: item.items,
+    actions: `${renderInquiryLink("Inquire About This Item", { category: item.title }, "primary")}
+      <a class="pub-btn tertiary" href="#catalog" data-page="catalog">All textiles</a>`,
+  });
 }
