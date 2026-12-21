@@ -1,10 +1,11 @@
 import { renderCardPhoto } from "../components/card-photo.js";
 import { renderInquiryLink } from "../components/inquiry-dialog.js";
 
+/** About content lives on the home page, directly below the hero. */
 export function renderAbout(): string {
-  return `<section class="pub-wrap pub-section about-editorial" aria-labelledby="about-heading">
+  return `<div id="about-section" class="about-block" data-spy="about"><section class="pub-wrap pub-section about-editorial" aria-labelledby="about-heading">
     <div class="about-lead">
-      <h1 class="content-title" id="about-heading">The people behind RA Home</h1>
+      <h2 class="content-title" id="about-heading">The people behind RA Home</h2>
       <p>We restore and make upholstered furniture in San Mateo, Rizal. Our work ranges from recovering a favorite chair to making seating for restaurants and fitting upholstered headboards for hotels.</p>
       <p>Founder Aileen Malenab leads the business and works closely with the workshop team. That team includes a master upholsterer with more than 15 years of industry experience.</p>
       <a class="pub-btn tertiary" href="#services" data-page="services">Explore our services</a>
@@ -45,5 +46,5 @@ export function renderAbout(): string {
       <p>Our mission is to make upholstery and restoration dependable through skilled workmanship and clear communication. We aim to earn lasting trust with homes and businesses by being clear about the scope and paying attention to how each piece is finished.</p>
     </div>
     ${renderInquiryLink("Request a Quote", {}, "primary")}
-  </section>`;
+  </section></div>`;
 }

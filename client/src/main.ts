@@ -7,7 +7,7 @@ import { projectSectors } from "./data/business.js";
 import { renderFooter } from "./components/footer.js";
 import { createInquiryDialog } from "./components/inquiry-dialog.js";
 import { observePageMotion } from "./features/motion.js";
-import { renderAbout } from "./pages/about.js";
+import { bindScrollSpy, type SpyPage } from "./features/scroll-spy.js";
 import { renderCatalog, renderCatalogDetail } from "./pages/catalog.js";
 import { renderContact } from "./pages/contact.js";
 import { renderFaq } from "./pages/faq.js";
@@ -21,6 +21,7 @@ if (!rootElement) throw new Error("The RA Home page root element is missing.");
 const root: HTMLElement = rootElement;
 const refreshBackToTop = bindBackToTop(root);
 const inquiry = createInquiryDialog(root);
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 let currentRoute: PublicRoute | undefined;
 let galleryFilter = "All";
@@ -45,10 +46,9 @@ mobileNav.addEventListener("change", () => {
 function pageContent(route: PublicRoute): string {
   switch (route.page) {
     case "home":
+    case "about":
     case "quote":
       return renderHome();
-    case "about":
-      return renderAbout();
     case "services":
       return renderServices();
     case "catalog":
@@ -68,7 +68,40 @@ function pageContent(route: PublicRoute): string {
   }
 }
 
+const isHomePage = (page: string | undefined): boolean => page === "home" || page === "about";
+
+function setActiveNav(page: SpyPage): void {
+  root.querySelectorAll<HTMLAnchorElement>("#publicNavLinks .nav-link").forEach((link) => {
+    const selected = link.dataset.page === page;
+    link.classList.toggle("selected", selected);
+    if (selected) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+function scrollToSection(page: "home" | "about"): void {
+  const behavior: ScrollBehavior = reducedMotion.matches ? "instant" : "smooth";
+  if (page === "about") root.querySelector("#about-section")?.scrollIntoView({ behavior, block: "start" });
+  else window.scrollTo({ top: 0, behavior });
+}
+
+const refreshScrollSpy = bindScrollSpy(root, (page) => {
+  if (!isHomePage(currentRoute?.page) || currentRoute?.page === page) return;
+  currentRoute = { ...currentRoute!, page };
+  window.history.replaceState(null, "", "#" + page);
+  setActiveNav(page);
+});
+
 function renderRoute(route: PublicRoute): void {
+  // Home and About are one page: moving between them only scrolls.
+  if (isHomePage(route.page) && isHomePage(currentRoute?.page) && root.querySelector("#about-section")) {
+    inquiry.close();
+    setMenuExpanded(false);
+    currentRoute = { ...route };
+    setActiveNav(route.page as SpyPage);
+    scrollToSection(route.page as "home" | "about");
+    return;
+  }
   const focusPage = currentRoute !== undefined;
   inquiry.close();
   const page = route.page === "quote" ? "home" : route.page === "success" ? "contact" : route.page;
@@ -77,6 +110,8 @@ function renderRoute(route: PublicRoute): void {
   root.innerHTML = `<a class="skip-link" href="#publicContent" data-skip>Skip to content</a>${renderHeader(page)}<main id="publicContent" tabindex="-1">${pageContent(route)}</main>${renderFooter()}${renderBackToTop()}`;
   refreshBackToTop();
   setMenuExpanded(false);
+  if (page === "about") root.querySelector("#about-section")?.scrollIntoView({ behavior: "instant", block: "start" });
+  refreshScrollSpy();
   const main = root.querySelector<HTMLElement>("main");
   if (main) {
     observePageMotion(main);

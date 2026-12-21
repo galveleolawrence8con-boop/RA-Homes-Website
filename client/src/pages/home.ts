@@ -1,3 +1,4 @@
+import { renderAbout } from "./about.js";
 import { renderCatalogCards, renderServiceCards } from "../components/cards.js";
 import { renderFacebookLink } from "../components/contact-links.js";
 import { projectSectors } from "../data/business.js";
@@ -13,7 +14,7 @@ const processSteps = [
 ] as const;
 
 export function renderHome(): string {
-  return `<section class="showroom-hero" aria-labelledby="home-heading">
+  return `<div id="home-section" data-spy="home"><section class="showroom-hero" aria-labelledby="home-heading">
     <div class="hero-copy">
       <h1 id="home-heading">Make every space<br><span>feel like home.</span></h1>
       <p>Upholstery, furniture restoration and made-to-order textiles for homes and businesses.</p>
@@ -28,7 +29,8 @@ export function renderHome(): string {
   </section>
   <div class="credibility-strip"><div class="pub-wrap credibility-inner">
     <span>Established in 2016</span><span>San Mateo, Rizal</span><a href="#about" data-page="about">Meet RA Home ${icon("arrow")}</a>
-  </div></div>
+  </div></div></div>
+  ${renderAbout()}
   <section class="pub-wrap pub-section home-services">
     <div class="pub-section-title editorial-title"><h2>Our services</h2></div>
     <div class="showroom-services">${renderServiceCards()}</div>

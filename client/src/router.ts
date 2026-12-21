@@ -62,5 +62,6 @@ export function navigateTo(path: string, values: Record<string, string> = {}): v
   const hash = `#${path}${query.size ? `?${query.toString()}` : ""}`;
   window.history.pushState(null, "", hash);
   window.dispatchEvent(new Event("ra-route-change"));
-  window.scrollTo(0, 0);
+  // Home and About share a page; renderRoute scrolls those itself.
+  if (path !== "home" && path !== "about") window.scrollTo(0, 0);
 }
