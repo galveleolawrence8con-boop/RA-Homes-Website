@@ -1,30 +1,61 @@
+import { renderFacebookLink } from "../components/contact-links.js";
 import { renderCardPhoto } from "../components/card-photo.js";
-import { renderInquiryLink } from "../components/inquiry-dialog.js";
+
+const principles = [
+  ["Mission", "Provide professional upholstery and restoration through skilled craftsmanship and dependable service."],
+  ["Vision", "Become a trusted leader in premium upholstery and restoration for homes, hospitality and corporate spaces."],
+  ["Integrity", "Conduct every project with honesty, transparency, responsibility and attention to detail."],
+] as const;
 
 /** About content lives on the home page, directly below the hero. */
 export function renderAbout(): string {
-  return `<div id="about-section" class="about-block" data-spy="about"><section class="pub-wrap pub-section about-editorial" aria-labelledby="about-heading">
-    <div class="about-lead">
-      <h2 class="content-title" id="about-heading">The people behind RA Home</h2>
-      <p>We restore and make upholstered furniture in San Mateo, Rizal. Our work ranges from recovering a favorite chair to making seating for restaurants and fitting upholstered headboards for hotels.</p>
-      <p>Founder Aileen Malenab leads the business and works closely with the workshop team. That team includes a master upholsterer with more than 15 years of industry experience.</p>
-      <a class="pub-btn tertiary" href="#services" data-page="services">Explore our services</a>
+  return `<div id="about-section" class="about-block" data-spy="about">
+  <section class="about-intro on-navy" aria-labelledby="about-heading"><div class="pub-wrap about-intro-grid">
+    <div>
+      <span class="eyebrow">About us</span>
+      <h2 id="about-heading">Craftsmanship, integrity<br>and comfort.</h2>
+      <p>Professional furniture restoration, upholstery and customized textile solutions since 2016.</p>
+      <div class="hero-buttons">
+        ${renderFacebookLink()}
+        <a class="pub-btn light-outline" href="#projects" data-page="projects">View our work</a>
+      </div>
     </div>
     ${renderCardPhoto({
       src: "/images/client/seating-arrangement.webp",
       alt: "Gray upholstered seating and cushioned timber benches around a glass table",
       caption: "Upholstered seating and cushioned timber benches",
     })}
+  </div></section>
+  <section class="pub-wrap pub-section" aria-labelledby="story-heading">
+    <div class="story-grid">
+      <div>
+        <h2 id="story-heading">Our Story</h2>
+        <p>RA Home began as Aileen’s Dry Goods and Upholstery in 2016 and incorporated in 2022. The business has expanded from residential upholstery into solutions for hotels, restaurants, corporate spaces, condominiums and high-end homes.</p>
+        <p>Founder Aileen Malenab maintains the company’s focus on reliability, quality and integrity. Skilled craftsmen carry out the work, including a master upholsterer with over 15 years of industry experience.</p>
+      </div>
+      <div class="mvi-grid">${principles.map(([title, text]) => `<article class="mvi-card"><h3>${title}</h3><p>${text}</p></article>`).join("")}</div>
+    </div>
+    <div class="about-history">
+      <h3>How RA Home grew</h3>
+      <dl class="workshop-timeline">
+        <div><dt>2016</dt><dd>Opened as Aileen’s Dry Goods and Upholstery, serving homeowners.</dd></div>
+        <div><dt>2022</dt><dd>Incorporated as RA Home Accent and Upholstery Inc.</dd></div>
+        <div><dt>Today</dt><dd>Works with homeowners, hotels, restaurants and offices on upholstery, restoration and made-to-order pieces.</dd></div>
+      </dl>
+    </div>
   </section>
-  <section class="pub-wrap about-history" aria-labelledby="history-heading">
-    <h2 id="history-heading">How RA Home grew</h2>
-    <dl class="workshop-timeline">
-      <div><dt>2016</dt><dd>Opened as Aileen’s Dry Goods and Upholstery, serving homeowners.</dd></div>
-      <div><dt>2022</dt><dd>Incorporated as RA Home Accent and Upholstery Inc.</dd></div>
-      <div><dt>Today</dt><dd>Works with homeowners, hotels, restaurants and offices on upholstery, restoration and made-to-order pieces.</dd></div>
-    </dl>
-  </section>
-  <section class="craft-band" aria-labelledby="craft-heading"><div class="pub-wrap craft-inner">
+  <section class="warm pub-section" aria-labelledby="founder-heading"><div class="pub-wrap">
+    <div class="section-title"><h2 id="founder-heading">Founder &amp; Craftsmen Team</h2></div>
+    <article class="founder-card">
+      <span class="avatar" aria-hidden="true"></span>
+      <div>
+        <span class="eyebrow">Founder</span>
+        <h3>Aileen Malenab</h3>
+        <p>Aileen leads RA Home and keeps every project focused on reliability, quality and integrity, from residential pieces to hotel and corporate spaces.</p>
+      </div>
+    </article>
+  </div></section>
+  <section class="pub-section" aria-labelledby="craft-heading"><div class="pub-wrap craft-inner">
     ${renderCardPhoto({
       src: "/images/client/bench-cushion.webp",
       alt: "Close-up of a cream seat cushion fitted against a timber bench",
@@ -40,11 +71,5 @@ export function renderAbout(): string {
       </dl>
     </div>
   </div></section>
-  <section class="pub-wrap pub-section about-values" aria-labelledby="values-heading">
-    <div>
-      <h2 id="values-heading">What guides our work</h2>
-      <p>Our mission is to make upholstery and restoration dependable through skilled workmanship and clear communication. We aim to earn lasting trust with homes and businesses by being clear about the scope and paying attention to how each piece is finished.</p>
-    </div>
-    ${renderInquiryLink("Request a Quote", {}, "primary")}
-  </section></div>`;
+  </div>`;
 }

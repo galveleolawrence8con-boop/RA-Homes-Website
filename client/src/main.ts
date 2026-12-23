@@ -3,15 +3,15 @@ import "./styles/motion.css";
 import "./styles/editorial.css";
 import { bindBackToTop, renderBackToTop } from "./components/back-to-top.js";
 import { renderHeader } from "./components/header.js";
-import { projectSectors } from "./data/business.js";
+import { bindComparisons } from "./components/comparison.js";
+import { galleryFilters, type GalleryFilter } from "./data/gallery.js";
 import { renderFooter } from "./components/footer.js";
 import { createInquiryDialog } from "./components/inquiry-dialog.js";
 import { observePageMotion } from "./features/motion.js";
 import { bindScrollSpy, type SpyPage } from "./features/scroll-spy.js";
-import { renderCatalog, renderCatalogDetail } from "./pages/catalog.js";
-import { renderContact } from "./pages/contact.js";
+import { applyCatalogFilter, applyTextileFilters, renderCatalog, renderCatalogDetail, toggleTextileCatalog } from "./pages/catalog.js";
 import { renderFaq } from "./pages/faq.js";
-import { renderHome } from "./pages/home.js";
+import { beforeAfterExamples, renderHome } from "./pages/home.js";
 import { applyProjectFilter, renderProjects } from "./pages/projects.js";
 import { renderServiceDetail, renderServices } from "./pages/services.js";
 import { navigateTo, startRouter, type PublicRoute } from "./router.js";
@@ -20,12 +20,15 @@ const rootElement = document.querySelector<HTMLElement>("#publicApp");
 if (!rootElement) throw new Error("The RA Home page root element is missing.");
 const root: HTMLElement = rootElement;
 const refreshBackToTop = bindBackToTop(root);
+bindComparisons(root);
 const inquiry = createInquiryDialog(root);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 let currentRoute: PublicRoute | undefined;
-let galleryFilter = "All";
-const mobileNav = matchMedia("(max-width: 900px)");
+let galleryFilter: GalleryFilter = "all";
+const isGalleryFilter = (value: string | null | undefined): value is GalleryFilter =>
+  galleryFilters.some(([filter]) => filter === value);
+const mobileNav = matchMedia("(max-width: 1100px)");
 
 function setMenuExpanded(expanded: boolean): void {
   const button = root.querySelector("#publicMenu");
@@ -47,20 +50,20 @@ function pageContent(route: PublicRoute): string {
   switch (route.page) {
     case "home":
     case "about":
+    case "contact":
     case "quote":
+    case "success":
       return renderHome();
     case "services":
       return renderServices();
     case "catalog":
       return renderCatalog();
     case "projects":
-      galleryFilter = projectSectors.find(({ name }) => name === route.query.get("sector"))?.name ?? "All";
+      const sector = route.query.get("sector");
+      galleryFilter = isGalleryFilter(sector) ? sector : "all";
       return renderProjects(galleryFilter);
     case "faq":
       return renderFaq();
-    case "contact":
-    case "success":
-      return renderContact();
     case "service-detail":
       return renderServiceDetail(route.index ?? -1);
     case "catalog-detail":
@@ -68,7 +71,7 @@ function pageContent(route: PublicRoute): string {
   }
 }
 
-const isHomePage = (page: string | undefined): boolean => page === "home" || page === "about";
+const isHomePage = (page: string | undefined): boolean => page === "home" || page === "about" || page === "contact";
 
 function setActiveNav(page: SpyPage): void {
   root.querySelectorAll<HTMLAnchorElement>("#publicNavLinks .nav-link").forEach((link) => {
@@ -79,27 +82,52 @@ function setActiveNav(page: SpyPage): void {
   });
 }
 
-function scrollToSection(page: "home" | "about"): void {
-  const behavior: ScrollBehavior = reducedMotion.matches ? "instant" : "smooth";
-  if (page === "about") root.querySelector("#about-section")?.scrollIntoView({ behavior, block: "start" });
-  else window.scrollTo({ top: 0, behavior });
+const sectionIds = { about: "#about-section", contact: "#contact-preview" } as const;
+
+function scrollToSection(page: SpyPage, behavior: ScrollBehavior = reducedMotion.matches ? "instant" : "smooth"): void {
+  if (page === "home") window.scrollTo({ top: 0, behavior });
+  else root.querySelector(sectionIds[page])?.scrollIntoView({ behavior, block: "start" });
 }
 
-const refreshScrollSpy = bindScrollSpy(root, (page) => {
-  if (!isHomePage(currentRoute?.page) || currentRoute?.page === page) return;
+const refreshScrollSpy = bindScrollSpy(root, (section) => {
+  if (!isHomePage(currentRoute?.page)) return;
+  setActiveNav(section);
+  // Everything below the hero, including Our Services, stays under About until the contact block.
+  const page = section;
+  if (currentRoute?.page === page) return;
   currentRoute = { ...currentRoute!, page };
   window.history.replaceState(null, "", "#" + page);
-  setActiveNav(page);
 });
 
+/** Switches the home before-and-after slider between the reference's examples. */
+function showBeforeAfterExample(index: number): void {
+  const example = beforeAfterExamples[index];
+  const main = root.querySelector<HTMLElement>("main");
+  if (!example || !main) return;
+  main.querySelectorAll<HTMLButtonElement>("[data-example]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.example === String(index)));
+  });
+  const widget = main.querySelector<HTMLElement>(".before-after-layout [data-comparison]");
+  widget?.classList.toggle("has-photo", Boolean(example.photo));
+  if (example.photo) widget?.style.setProperty("--sample", `url('${example.photo}')`);
+  else widget?.style.removeProperty("--sample");
+  const text = (selector: string, value: string) => {
+    const element = main.querySelector(selector);
+    if (element) element.textContent = value;
+  };
+  text("#example-title", example.name);
+  text("#example-copy", example.copy);
+  text("#example-note", example.note);
+}
+
 function renderRoute(route: PublicRoute): void {
-  // Home and About are one page: moving between them only scrolls.
+  // Home, About and Contact are one page: moving between them only scrolls.
   if (isHomePage(route.page) && isHomePage(currentRoute?.page) && root.querySelector("#about-section")) {
     inquiry.close();
     setMenuExpanded(false);
     currentRoute = { ...route };
     setActiveNav(route.page as SpyPage);
-    scrollToSection(route.page as "home" | "about");
+    scrollToSection(route.page as SpyPage);
     return;
   }
   const focusPage = currentRoute !== undefined;
@@ -110,7 +138,7 @@ function renderRoute(route: PublicRoute): void {
   root.innerHTML = `<a class="skip-link" href="#publicContent" data-skip>Skip to content</a>${renderHeader(page)}<main id="publicContent" tabindex="-1">${pageContent(route)}</main>${renderFooter()}${renderBackToTop()}`;
   refreshBackToTop();
   setMenuExpanded(false);
-  if (page === "about") root.querySelector("#about-section")?.scrollIntoView({ behavior: "instant", block: "start" });
+  if (page === "about" || page === "contact") scrollToSection(page, "instant");
   refreshScrollSpy();
   const main = root.querySelector<HTMLElement>("main");
   if (main) {
@@ -122,7 +150,7 @@ function renderRoute(route: PublicRoute): void {
     }
   }
   if (route.page === "quote") {
-    const trigger = root.querySelector<HTMLElement>(mobileNav.matches ? "#publicMenu" : ".nav-quote");
+    const trigger = mobileNav.matches ? root.querySelector<HTMLElement>("#publicMenu") : null;
     inquiry.open(route.query, trigger);
   }
 }
@@ -145,9 +173,7 @@ document.addEventListener("click", (event) => {
   if (inquiryLink) {
     if (modifiedClick) return;
     event.preventDefault();
-    const trigger = inquiryLink.classList.contains("mobile-quote")
-      ? root.querySelector<HTMLElement>("#publicMenu")
-      : inquiryLink;
+    const trigger = inquiryLink;
     setMenuExpanded(false);
     inquiry.open(new URLSearchParams(inquiryLink.hash.split("?")[1]), trigger);
     return;
@@ -155,13 +181,33 @@ document.addEventListener("click", (event) => {
 
   const galleryButton = event.target.closest<HTMLButtonElement>("[data-gallery]");
   if (galleryButton && currentRoute?.page === "projects") {
-    const nextFilter = galleryButton.dataset.gallery ?? "All";
-    if (nextFilter === galleryFilter) return;
+    const nextFilter = galleryButton.dataset.gallery;
+    if (!isGalleryFilter(nextFilter) || nextFilter === galleryFilter) return;
     galleryFilter = nextFilter;
-    const query = nextFilter === "All" ? "" : "?" + new URLSearchParams({ sector: nextFilter });
+    const query = nextFilter === "all" ? "" : "?" + new URLSearchParams({ sector: nextFilter });
     window.history.replaceState(null, "", "#projects" + query);
     const main = root.querySelector<HTMLElement>("main");
     if (main) applyProjectFilter(main, galleryFilter);
+    return;
+  }
+
+  const exampleButton = event.target.closest<HTMLButtonElement>("[data-example]");
+  if (exampleButton) {
+    showBeforeAfterExample(Number(exampleButton.dataset.example));
+    return;
+  }
+
+  const textileToggle = event.target.closest<HTMLButtonElement>("[data-textile-toggle]");
+  if (textileToggle) {
+    const main = root.querySelector<HTMLElement>("main");
+    if (main) toggleTextileCatalog(main, textileToggle);
+    return;
+  }
+
+  const catalogButton = event.target.closest<HTMLButtonElement>("[data-catalog-filter]");
+  if (catalogButton && currentRoute?.page === "catalog") {
+    const main = root.querySelector<HTMLElement>("main");
+    if (main) applyCatalogFilter(main, catalogButton.dataset.catalogFilter ?? "All");
     return;
   }
 
@@ -173,6 +219,12 @@ document.addEventListener("click", (event) => {
   }
   const { projectSector } = pageButton.dataset;
   navigateTo(pageButton.dataset.page, projectSector ? { sector: projectSector } : {});
+});
+
+document.addEventListener("input", (event) => {
+  if (!(event.target instanceof Element) || !event.target.matches("[data-textile-filter]")) return;
+  const main = root.querySelector<HTMLElement>("main");
+  if (main) applyTextileFilters(main);
 });
 
 document.addEventListener("keydown", (event) => {

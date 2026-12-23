@@ -1,5 +1,6 @@
 import { icon } from "../components/icons.js";
 import { renderFacebookLink } from "../components/contact-links.js";
+import { renderCta, renderPageHero } from "../components/sections.js";
 
 const questions = [
   [
@@ -29,13 +30,14 @@ const questions = [
 ] as const;
 
 export function renderFaq(): string {
-  return `<section class="pub-wrap pub-section listing-section">
-    <h1 class="content-title">Frequently asked questions</h1>
+  return `${renderPageHero("FAQs & Policies", "Find helpful information about project inquiries, timelines, materials and payment arrangements.", { crumb: "FAQs & Policies" })}
+  <section class="pub-wrap pub-section">
     <div class="faq-layout">
       <div class="faq-list">${questions.map(([question, answer]) =>
         `<details><summary><span>${question}</span><span class="faq-toggle">${icon("plus")}</span></summary><p>${answer}</p></details>`,
       ).join("")}</div>
-      <aside class="faq-contact"><h2>Have another question?</h2>${renderFacebookLink()}</aside>
+      <aside class="faq-contact"><h2 style="font-size:1.5rem">Have another question?</h2><p>Talk to us about your project and confirm the details that apply to your requirements.</p>${renderFacebookLink()}</aside>
     </div>
-  </section>`;
+  </section>
+  ${renderCta()}`;
 }

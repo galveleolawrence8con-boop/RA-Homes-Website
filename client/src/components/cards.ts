@@ -1,52 +1,35 @@
-import { catalogCategories } from "../data/catalog.js";
+import { catalogProducts } from "../data/catalog.js";
 import { services } from "../data/services.js";
 import { escapeHtml } from "./html.js";
 import { renderCardPhoto } from "./card-photo.js";
-import { renderInquiryLink } from "./inquiry-dialog.js";
+import { icon } from "./icons.js";
 
 export function renderServiceCards(heading: "h2" | "h3" = "h3"): string {
-  return services.map((service, index) => `<article class="service-entry">
+  return services.map((service, index) => `<article class="service-card">
     ${renderCardPhoto(service.photo)}
-    <div class="image-card-copy">
-      <div><${heading} id="service-${index}">${escapeHtml(service.displayTitle)}</${heading}>
-        <p>${escapeHtml(service.description)}</p>
-        <ul>${service.items.slice(0, 2).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
-      </div>
-      <div class="card-actions">
-        ${renderInquiryLink("Inquire", { service: service.title }, "primary")}
-        <a class="pub-btn tertiary" href="#services/${index}" data-page="services/${index}" aria-labelledby="service-details-${index} service-${index}" id="service-details-${index}">View details</a>
-      </div>
+    <div class="card-body">
+      <${heading} id="service-${index}">${escapeHtml(service.displayTitle)}</${heading}>
+      <p>${escapeHtml(service.description)}</p>
+      <a class="pub-btn outline" href="#services/${index}" data-page="services/${index}" aria-labelledby="service-details-${index} service-${index}" id="service-details-${index}">Explore service</a>
     </div>
   </article>`).join("");
 }
 
 export function renderCatalogCards(heading: "h2" | "h3" = "h3"): string {
-  return catalogCategories.map((category, index) => `<article class="catalog-entry">
-    ${renderCardPhoto(category.photo)}
-    <div class="image-card-copy">
-      <div><${heading} id="catalog-${index}">${escapeHtml(category.title)}</${heading}>
-        <p>${escapeHtml(category.items.slice(0, 3).join(" · "))}</p>
-      </div>
-      <div class="card-actions">
-        ${renderInquiryLink("Inquire", { category: category.title }, "primary")}
-        <a class="pub-btn tertiary" href="#catalog/${index}" data-page="catalog/${index}" aria-labelledby="catalog-details-${index} catalog-${index}" id="catalog-details-${index}">View details</a>
-      </div>
+  return catalogProducts.map((product, index) => `<article class="product-card" data-category="${escapeHtml(product.category)}">
+    ${renderCardPhoto(product.photo)}
+    <div class="card-body">
+      <span class="card-category">${escapeHtml(product.category)}</span>
+      <${heading} id="catalog-${index}">${escapeHtml(product.title)}</${heading}>
+      <p>${escapeHtml(product.description)}</p>
+      <a class="pub-btn tertiary" href="#catalog/${product.categoryIndex}" data-page="catalog/${product.categoryIndex}" aria-labelledby="catalog-details-${index} catalog-${index}" id="catalog-details-${index}">View product details ${icon("arrow")}</a>
     </div>
   </article>`).join("");
 }
 
-export function renderMaterialStudy(): string {
-  return `<section class="material-study" aria-labelledby="material-heading">
-    <div class="material-copy"><h2 id="material-heading">Choose materials with your project in mind</h2>
-      <p>Tell us how the furniture is used and what feel, color or cushioning you prefer. We’ll discuss suitable upholstery and foam options when preparing your quote.</p>
-    </div>
-    <figure>
-      <div class="material-swatches">
-        <img src="/images/services/fabric-charcoal.webp" alt="" loading="lazy">
-        <img src="/images/catalog/fabric-ripples.webp" alt="" loading="lazy">
-        <img src="/images/catalog/fabric-smooth.webp" alt="" loading="lazy">
-      </div>
-      <figcaption>Illustrative brand textures</figcaption>
-    </figure>
-  </section>`;
+export function renderGuidebar(): string {
+  return `<div class="guidebar">
+    <div><h3>Not sure which material to choose?</h3><p>Tell us how the furniture is used and what feel, color or cushioning you prefer. We’ll discuss suitable upholstery and foam options when preparing your quote.</p></div>
+    <a class="pub-btn outline" href="#contact" data-page="contact">Talk to us ${icon("arrow")}</a>
+  </div>`;
 }

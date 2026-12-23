@@ -4,10 +4,10 @@ import { renderInquiryLink } from "./inquiry-dialog.js";
 
 const navigation = [
   ["home", "Home"],
-  ["about", "About us"],
+  ["about", "About Us"],
   ["services", "Services"],
   ["catalog", "Catalog"],
-  ["projects", "Projects"],
+  ["projects", "Project Gallery"],
   ["faq", "FAQs"],
   ["contact", "Contact"],
 ] as const;
@@ -21,10 +21,10 @@ export function renderHeader(activePage: string): string {
     )
     .join("");
 
-  return `<header class="pub-header"><div class="pub-wrap pub-nav">
-      <a class="pub-brand" href="#home" data-page="home" aria-label="RA Home homepage"><img src="${business.logoUrl}" width="52" height="52" alt=""><span><b>${business.shortName}</b><small>${business.descriptor}</small></span></a>
-      <div class="pub-nav-actions">${renderInquiryLink("Request a Quote", {}, "nav-quote")}</div>
+  return `<header class="pub-header"><div class="pub-nav">
+      <a class="pub-brand" href="#home" data-page="home" aria-label="RA Home homepage"><img src="${business.logoGoldUrl}" width="58" height="58" alt=""><span><b>${business.shortName}</b><small>${business.descriptor}</small></span></a>
       <button class="pub-btn pub-mobile icon-button" id="publicMenu" aria-label="Open navigation" aria-controls="publicNavLinks" aria-expanded="false"><span class="menu-open-icon">${icon("menu")}</span><span class="menu-close-icon">${icon("close")}</span></button>
       <nav class="pub-navlinks" id="publicNavLinks" aria-label="Main navigation">${links}${renderInquiryLink("Request a Quote", {}, "primary mobile-quote")}</nav>
+      <div class="pub-nav-actions">${renderInquiryLink("Request a Quote", {}, "nav-quote")}</div>
     </div></header>`;
 }

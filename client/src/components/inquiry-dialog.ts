@@ -1,10 +1,10 @@
 import { business, projectSectors } from "../data/business.js";
-import { catalogCategories } from "../data/catalog.js";
+import { catalogCategories, textileSwatches } from "../data/catalog.js";
 import { services } from "../data/services.js";
 import { escapeHtml } from "./html.js";
 import { icon } from "./icons.js";
 
-type InquiryContext = Partial<Record<"service" | "category" | "project", string>>;
+type InquiryContext = Partial<Record<"service" | "category" | "project" | "textile", string>>;
 
 export function renderInquiryLink(label: string, context: InquiryContext = {}, variant = "outline"): string {
   const query = new URLSearchParams(context);
@@ -18,6 +18,10 @@ function describeInquiry(query: URLSearchParams): { topic: string; message: stri
   const service = services.find((entry) => entry.title === query.get("service"));
   if (project) {
     return { topic: project.name, message: `Hello RA Home! I'd like a quotation for a similar project in the ${project.name.toLowerCase()} category. What details should I send?` };
+  }
+  const textile = textileSwatches.find((entry) => entry.name === query.get("textile"));
+  if (textile) {
+    return { topic: `${textile.name} · ${textile.material}`, message: `Hello RA Home! I'm interested in the ${textile.name} ${textile.material} textile. Could you share its details, availability and a quotation?` };
   }
   const topic = category?.title ?? service?.displayTitle ?? "";
   return {

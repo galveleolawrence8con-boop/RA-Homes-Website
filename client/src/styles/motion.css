@@ -8,22 +8,22 @@
   --motion-out: cubic-bezier(.2, .65, .25, 1);
 }
 
-@media (max-width: 900px) {
-  .pub-navlinks,
-  .pub-navlinks.expanded {
-    display: flex;
+@media (max-width: 1100px) {
+  .pub-navlinks {
     position: absolute;
     inset: 100% 0 auto;
     flex-direction: column;
     align-items: stretch;
-    max-height: calc(100dvh - 105px);
+    gap: 0;
+    max-height: calc(100dvh - var(--header-height));
     overflow-y: auto;
-    border: 1px solid #dedfd9;
-    padding: 16px;
-    background: #fff;
-    box-shadow: 0 10px 18px #12243818;
+    padding: .5rem 24px 1.5rem;
+    background: var(--navy);
+    box-shadow: 0 12px 20px #0e243f40;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
-  .pub-navlinks { visibility: hidden; opacity: 0; pointer-events: none; }
   .pub-navlinks.expanded { visibility: visible; opacity: 1; pointer-events: auto; }
 }
 
@@ -49,12 +49,7 @@
   .hero-enter .hero-photo { overflow: hidden; }
   .hero-enter .hero-photo img { animation: image-settle var(--motion-hero) var(--motion-out); }
 
-  @media (hover: hover) and (pointer: fine) {
-    .material-swatches img { transition: transform var(--motion-panel) var(--motion-out); }
-    .material-swatches img:hover { transform: scale(1.035); }
-  }
-
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
     .pub-navlinks {
       transform: translateY(-6px);
       transition: opacity var(--motion-panel) var(--motion-out),

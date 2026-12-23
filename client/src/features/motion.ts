@@ -25,7 +25,7 @@ export function observePageMotion(main: HTMLElement): void {
   }, { rootMargin: "0px 0px -4% 0px", threshold: 0.05 });
 
   for (const element of main.querySelectorAll(
-    ".pub-section-title, .service-entry, .catalog-entry, .material-study figure, .process-steps li, .market-index article, .credibility-strip, .about-lead, .about-editorial .card-photo, .about-history h2, .workshop-timeline > div, .craft-inner > *, .about-values > *, .restoration-story > *, .detail-lead, .faq-list details, .contact-layout > *",
+    ".section-title, .band > .pub-wrap, .proof-grid > div, .about-intro-grid > *, .story-grid > *, .workshop-timeline > div, .founder-card, .craft-inner > *, .service-card, .product-card, .category-card, .why-card, .pkg-card, .time-layout > *, .restoration-story > *, .guidebar, .cta-inner, .contact-home > *, .contact-layout > *, .faq-list details, .faq-contact, .showroom-detail > *, .page-hero .pub-wrap",
   )) {
     observer.observe(element);
   }
